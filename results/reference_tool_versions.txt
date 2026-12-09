@@ -1,0 +1,14 @@
+Reference tools rerun for this release (9 December 2026)
+
+MixMHCpred 3.0
+  Source: https://github.com/GfellerLab/MixMHCpred (public repository), commit c29e4db17abe6266bfee72750efb713459540d18, 19 March 2026
+  Output header: "MixMHCpred (v3.0)"; the shipped example (input/test.txt, alleles A0101, A2501, B0801, B1801) reproduces output/out_compare.txt.
+  Score used: negative %Rank of the allele, one run per allele (scripts/run_mixmhcpred3.py).
+
+NetMHCpan-4.2
+  Source: DTU Health Tech download of the authors' copy; the file data/version reads "NetMHCpan version 4.2f"; build date of the files 13 November 2026.
+  The copy is an arm64 Linux build. It was run on x86-64 under QEMU user-mode emulation (qemu-aarch64-static 8.2.2, arm64 C library from the Ubuntu package libc6-arm64-cross),
+  with each binary wrapped by a small shell script. The shipped example (test/test.pep with -BA, allele HLA-A02:01) gives lines identical to test/test.pep_wBA.out
+  produced natively on x86-64 by the developers.
+  Score used: negative %Rank_EL, EL mode, peptide lengths 8-11 (benchmark, stability) or 8-14 (influenza), one run per allele in chunks of 1,000 peptides (scripts/run_netmhcpan42.py).
+  The NetMHCpan files are not redistributed (DTU licence).
