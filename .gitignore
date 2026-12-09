@@ -5,3 +5,4 @@ __pycache__/
 # data bundle is not redistributed
 data/*
 !data/.gitkeep
+!data/README_external_cohorts.md
