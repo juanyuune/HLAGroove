@@ -1,0 +1,15 @@
+MUNIS score missing: train 0 test 0
+folds in checkpoint 5
+fold 0
+fold 1
+fold 2
+fold 3
+fold 4
+OOF AUROC of HLAGroove on the training pool: 0.9818
+alpha 0.55 OOF anchor-matched AUROC 0.9575
+HLAGroove+Gate  Six-allele panel Standard 0.9685  Anchor-matched 0.8977
+HLAGroove+Gate  All 24 alleles   Standard 0.9694  Anchor-matched 0.8933
+MUNIS           Six-allele panel Standard 0.9615  Anchor-matched 0.8841
+MUNIS           All 24 alleles   Standard 0.9561  Anchor-matched 0.8602
+Hybrid          Six-allele panel Standard 0.9722  Anchor-matched 0.8998
+Hybrid          All 24 alleles   Standard 0.9728  Anchor-matched 0.8910

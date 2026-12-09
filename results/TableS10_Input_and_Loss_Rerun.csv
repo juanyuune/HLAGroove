@@ -1,0 +1,7 @@
+﻿Variant,Panel Standard (rerun),Panel Anchor-matched (rerun),All-24 Anchor-matched (rerun),"Panel Anchor-matched (original, single run)","All-24 Anchor-matched (original, single run)"
+"Input: peptide only, no SE",0.9357 ± 0.0004,0.8759 ± 0.0013,0.8619 ± 0.0013,0.8704,0.8604
+"Input: 365-residue chain, no SE",0.9570 ± 0.0007,0.8801 ± 0.0015,0.8681 ± 0.0008,0.8801,0.8690
+"Input: 34-residue groove, no SE",0.9653 ± 0.0005,0.8881 ± 0.0008,0.8821 ± 0.0009,0.8924,0.8844
+Loss: uniform (full model),0.9672 ± 0.0004,0.8959 ± 0.0008,0.8923 ± 0.0005,0.8977,0.8933
+Loss: allele-balanced,0.9672 ± 0.0007,0.8957 ± 0.0005,0.8921 ± 0.0010,0.8965,0.8916
+Loss: hard-negative weighted,0.9661 ± 0.0003,0.8969 ± 0.0004,0.8936 ± 0.0006,0.8980,0.8938

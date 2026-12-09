@@ -1,0 +1,11 @@
+Dataset_Group,Subset,Pairs,Ligands,Alleles
+Controlled MUNIS Benchmark (24 alleles),"Training pool (Even-parity proteins, 8-11mers)",124713,20440,24
+"Locked Independent Test Set (odd-parity, no_overlap=1)","All 24-allele test set (Standard, N1)",99308,3311,24
+"Locked Independent Test Set (odd-parity, no_overlap=1)",All 24-allele Anchor-Matched (N3),7112,3311,24
+"DOME Homology- & Flank-Purged Test Subset (<75% ID, 0 shared 7-mer/flank)",All 24-allele strict non-homologous subset,98439,3126,24
+"Test set, Taiwanese 6-allele panel",Standard (N1),27703,951,6
+"Test set, Taiwanese 6-allele panel",Anchor-matched (N3),2238,951,6
+"Test set, Taiwanese 6-allele panel",Rare-anchor (<6%),27017,265,6
+External independent validation,NCI CEDAR somatic cancer neoantigens (19 in-panel / 37 unseen HLA-B/C alleles),1649,1264,56
+External independent validation,pMHC thermal stability (8-11mers),370,188,17
+External independent validation,"Influenza A MS-EL whole-proteome (HLA-A*11:01, 8-14mers)",40109,158,1

@@ -1,0 +1,17 @@
+Tier,Model,Sens.,Spec.,Acc.,MCC,AUROC,AUPRC
+Standard,Anchor-only baseline,0.538,0.9526,0.951,0.142,0.8268,0.0543
+Standard,NetMHCpan-4.1,0.4304,0.9926,0.9904,0.2798,0.8684,0.2209
+Standard,NetMHCpan-4.2,0.4684,0.9913,0.9892,0.2818,0.8786,0.2422
+Standard,MHCflurry 2.0,0.519,0.9892,0.9873,0.283,0.891,0.2287
+Standard,MixMHCpred 2.2,0.3734,0.9946,0.9922,0.2804,0.8308,0.2218
+Standard,MixMHCpred 3.0,0.3797,0.9941,0.9917,0.2736,0.8374,0.2271
+Standard,MUNIS,0.4937,0.9891,0.9872,0.2691,0.8802,0.2832
+Standard,"HLAGroove-MCNN+Gate (24-allele, 8-11mer train)",0.481,0.9802,0.9783,0.1988,0.8711,0.1205
+Anchor-matched,Anchor-only baseline,0.538,0.6114,0.6058,0.0813,0.5912,0.1184
+Anchor-matched,NetMHCpan-4.1,0.4304,0.8981,0.8621,0.2628,0.6859,0.2977
+Anchor-matched,NetMHCpan-4.2,0.4684,0.8749,0.8436,0.2552,0.6898,0.3051
+Anchor-matched,MHCflurry 2.0,0.519,0.8442,0.8192,0.25,0.7225,0.292
+Anchor-matched,MixMHCpred 2.2,0.3734,0.9234,0.8811,0.2645,0.684,0.2859
+Anchor-matched,MixMHCpred 3.0,0.3797,0.9234,0.8816,0.2695,0.6883,0.2971
+Anchor-matched,MUNIS,0.4937,0.8728,0.8436,0.2696,0.7204,0.353
+Anchor-matched,"HLAGroove-MCNN+Gate (24-allele, 8-11mer train)",0.481,0.849,0.8207,0.2308,0.7093,0.2401

@@ -1,0 +1,25 @@
+﻿Tier,Model,AUROC_Point,AUROC_95CI,AUPRC_Point,AUPRC_95CI
+Standard,Anchor-only baseline,0.942,0.928-0.955,0.6311,0.591-0.670
+Standard,NetMHCpan-4.1,0.9378,0.917-0.956,0.7425,0.704-0.779
+Standard,NetMHCpan-4.2,0.9405,0.920-0.958,0.7477,0.710-0.785
+Standard,MHCflurry 2.0,0.9419,0.922-0.960,0.7437,0.705-0.781
+Standard,MixMHCpred 2.2,0.9357,0.913-0.955,0.7574,0.719-0.790
+Standard,MixMHCpred 3.0,0.9369,0.915-0.956,0.7641,0.726-0.798
+Standard,MUNIS,0.9615,0.948-0.974,0.7797,0.746-0.814
+Standard,HLAGroove-MCNN+Gate,0.9685,0.958-0.979,0.8161,0.785-0.845
+Anchor-matched,Anchor-only baseline,0.7752,0.745-0.803,0.7305,0.698-0.764
+Anchor-matched,NetMHCpan-4.1,0.8409,0.811-0.868,0.8283,0.802-0.854
+Anchor-matched,NetMHCpan-4.2,0.8442,0.814-0.871,0.8311,0.805-0.857
+Anchor-matched,MHCflurry 2.0,0.8563,0.826-0.883,0.8373,0.811-0.862
+Anchor-matched,MixMHCpred 2.2,0.8502,0.819-0.878,0.8476,0.824-0.871
+Anchor-matched,MixMHCpred 3.0,0.8534,0.823-0.880,0.8515,0.828-0.874
+Anchor-matched,MUNIS,0.8841,0.859-0.906,0.8629,0.839-0.887
+Anchor-matched,HLAGroove-MCNN+Gate,0.8977,0.876-0.918,0.8827,0.861-0.903
+Rare-anchor,Anchor-only baseline,0.8173,0.784-0.853,0.0575,0.046-0.073
+Rare-anchor,NetMHCpan-4.1,0.8112,0.767-0.857,0.1722,0.129-0.234
+Rare-anchor,NetMHCpan-4.2,0.8182,0.772-0.864,0.1839,0.139-0.248
+Rare-anchor,MHCflurry 2.0,0.8271,0.782-0.875,0.2283,0.173-0.300
+Rare-anchor,MixMHCpred 2.2,0.8142,0.771-0.865,0.1945,0.147-0.255
+Rare-anchor,MixMHCpred 3.0,0.8154,0.772-0.864,0.1998,0.151-0.262
+Rare-anchor,MUNIS,0.885,0.852-0.920,0.2485,0.196-0.319
+Rare-anchor,HLAGroove-MCNN+Gate,0.8998,0.872-0.931,0.3036,0.246-0.374

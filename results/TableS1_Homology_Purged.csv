@@ -1,0 +1,49 @@
+﻿Cohort,Tier,Model,N_Pos,N_Neg,Sens.,Spec.,Acc.,MCC,AUROC,AUPRC
+TW6_Strict_Homology_Flank_Purged,Standard,Anchor-only baseline,884,26561,0.7692,0.9683,0.9619,0.569,0.9428,0.6235
+TW6_Strict_Homology_Flank_Purged,Standard,NetMHCpan-4.1,884,26561,0.75,0.9877,0.9801,0.6988,0.9398,0.7399
+TW6_Strict_Homology_Flank_Purged,Standard,NetMHCpan-4.2,884,26561,0.7828,0.9831,0.9766,0.6774,0.9421,0.745
+TW6_Strict_Homology_Flank_Purged,Standard,MHCflurry 2.0,884,26561,0.7964,0.9833,0.9773,0.6876,0.9425,0.7419
+TW6_Strict_Homology_Flank_Purged,Standard,MixMHCpred 2.2,884,26561,0.7534,0.9885,0.9809,0.7087,0.9368,0.7558
+TW6_Strict_Homology_Flank_Purged,Standard,MixMHCpred 3.0,884,26561,0.7658,0.9892,0.982,0.7241,0.9382,0.762
+TW6_Strict_Homology_Flank_Purged,Standard,MUNIS,884,26561,0.8156,0.9828,0.9774,0.6952,0.961,0.7757
+TW6_Strict_Homology_Flank_Purged,Standard,HLAGroove-MCNN+Gate,884,26561,0.8009,0.9889,0.9828,0.7427,0.9679,0.8118
+TW6_Strict_Homology_Flank_Purged,Anchor-matched,Anchor-only baseline,884,1209,0.7692,0.6212,0.6837,0.3872,0.7706,0.7228
+TW6_Strict_Homology_Flank_Purged,Anchor-matched,NetMHCpan-4.1,884,1209,0.75,0.8329,0.7979,0.5847,0.8401,0.8256
+TW6_Strict_Homology_Flank_Purged,Anchor-matched,NetMHCpan-4.2,884,1209,0.7828,0.7916,0.7879,0.5701,0.8431,0.8284
+TW6_Strict_Homology_Flank_Purged,Anchor-matched,MHCflurry 2.0,884,1209,0.7964,0.8007,0.7989,0.5926,0.8549,0.8361
+TW6_Strict_Homology_Flank_Purged,Anchor-matched,MixMHCpred 2.2,884,1209,0.7534,0.8519,0.8103,0.6094,0.8496,0.8456
+TW6_Strict_Homology_Flank_Purged,Anchor-matched,MixMHCpred 3.0,884,1209,0.7658,0.8586,0.8194,0.6282,0.8527,0.8497
+TW6_Strict_Homology_Flank_Purged,Anchor-matched,MUNIS,884,1209,0.8156,0.8197,0.818,0.6309,0.8827,0.8604
+TW6_Strict_Homology_Flank_Purged,Anchor-matched,HLAGroove-MCNN+Gate,884,1209,0.8009,0.8594,0.8347,0.6609,0.8952,0.8802
+TW6_Strict_Homology_Flank_Purged,Rare-anchor,Anchor-only baseline,252,26561,0.3571,0.9683,0.9626,0.1714,0.8239,0.0603
+TW6_Strict_Homology_Flank_Purged,Rare-anchor,NetMHCpan-4.1,252,26561,0.373,0.9877,0.9819,0.2803,0.8168,0.1814
+TW6_Strict_Homology_Flank_Purged,Rare-anchor,NetMHCpan-4.2,252,26561,0.4325,0.9831,0.9779,0.2809,0.8237,0.1939
+TW6_Strict_Homology_Flank_Purged,Rare-anchor,MHCflurry 2.0,252,26561,0.4563,0.9833,0.9783,0.2969,0.8286,0.2458
+TW6_Strict_Homology_Flank_Purged,Rare-anchor,MixMHCpred 2.2,252,26561,0.4008,0.9885,0.983,0.3072,0.8174,0.206
+TW6_Strict_Homology_Flank_Purged,Rare-anchor,MixMHCpred 3.0,252,26561,0.4206,0.9892,0.9839,0.3291,0.8193,0.2107
+TW6_Strict_Homology_Flank_Purged,Rare-anchor,MUNIS,252,26561,0.4921,0.9828,0.9781,0.3144,0.8848,0.2516
+TW6_Strict_Homology_Flank_Purged,Rare-anchor,HLAGroove-MCNN+Gate,252,26561,0.4643,0.9889,0.9839,0.355,0.9002,0.3103
+All24_Strict_Homology_Flank_Purged,Standard,Anchor-only baseline,3126,95313,0.7684,0.9717,0.9653,0.5856,0.9424,0.6441
+All24_Strict_Homology_Flank_Purged,Standard,NetMHCpan-4.1,3126,95313,0.7719,0.9879,0.9811,0.7133,0.9329,0.762
+All24_Strict_Homology_Flank_Purged,Standard,NetMHCpan-4.2,3126,95313,0.7981,0.9835,0.9776,0.6885,0.9356,0.7574
+All24_Strict_Homology_Flank_Purged,Standard,MHCflurry 2.0,3126,95313,0.7866,0.985,0.9787,0.6947,0.9357,0.7398
+All24_Strict_Homology_Flank_Purged,Standard,MixMHCpred 2.2,3126,95313,0.7287,0.9891,0.9808,0.6972,0.9286,0.7399
+All24_Strict_Homology_Flank_Purged,Standard,MixMHCpred 3.0,3126,95313,0.7738,0.9895,0.9827,0.7311,0.9319,0.7747
+All24_Strict_Homology_Flank_Purged,Standard,MUNIS,3126,95313,0.7498,0.9857,0.9782,0.6771,0.9567,0.7508
+All24_Strict_Homology_Flank_Purged,Standard,HLAGroove-MCNN+Gate,3126,95313,0.8001,0.9887,0.9827,0.7391,0.9686,0.8074
+All24_Strict_Homology_Flank_Purged,Anchor-matched,Anchor-only baseline,3126,3613,0.7684,0.6294,0.6939,0.3992,0.7707,0.7553
+All24_Strict_Homology_Flank_Purged,Anchor-matched,NetMHCpan-4.1,3126,3613,0.7719,0.8173,0.7963,0.59,0.8422,0.852
+All24_Strict_Homology_Flank_Purged,Anchor-matched,NetMHCpan-4.2,3126,3613,0.7981,0.7753,0.7859,0.572,0.8424,0.8472
+All24_Strict_Homology_Flank_Purged,Anchor-matched,MHCflurry 2.0,3126,3613,0.7866,0.7955,0.7914,0.5813,0.8443,0.8427
+All24_Strict_Homology_Flank_Purged,Anchor-matched,MixMHCpred 2.2,3126,3613,0.7287,0.8436,0.7903,0.5779,0.835,0.8463
+All24_Strict_Homology_Flank_Purged,Anchor-matched,MixMHCpred 3.0,3126,3613,0.7738,0.8445,0.8117,0.6208,0.8501,0.8667
+All24_Strict_Homology_Flank_Purged,Anchor-matched,MUNIS,3126,3613,0.7498,0.8193,0.7871,0.5711,0.8595,0.8548
+All24_Strict_Homology_Flank_Purged,Anchor-matched,HLAGroove-MCNN+Gate,3126,3613,0.8001,0.8436,0.8234,0.6446,0.8906,0.8886
+All24_Strict_Homology_Flank_Purged,Rare-anchor,Anchor-only baseline,909,95313,0.3399,0.9717,0.9657,0.1733,0.8205,0.0617
+All24_Strict_Homology_Flank_Purged,Rare-anchor,NetMHCpan-4.1,909,95313,0.3883,0.9879,0.9823,0.2934,0.7908,0.209
+All24_Strict_Homology_Flank_Purged,Rare-anchor,NetMHCpan-4.2,909,95313,0.4389,0.9835,0.9783,0.2883,0.7998,0.2118
+All24_Strict_Homology_Flank_Purged,Rare-anchor,MHCflurry 2.0,909,95313,0.4367,0.985,0.9798,0.299,0.8032,0.2357
+All24_Strict_Homology_Flank_Purged,Rare-anchor,MixMHCpred 2.2,909,95313,0.3872,0.9891,0.9834,0.3046,0.7857,0.2294
+All24_Strict_Homology_Flank_Purged,Rare-anchor,MixMHCpred 3.0,909,95313,0.4202,0.9895,0.9841,0.3333,0.7895,0.2685
+All24_Strict_Homology_Flank_Purged,Rare-anchor,MUNIS,909,95313,0.4422,0.9857,0.9805,0.3081,0.8794,0.2581
+All24_Strict_Homology_Flank_Purged,Rare-anchor,HLAGroove-MCNN+Gate,909,95313,0.4499,0.9887,0.9836,0.3442,0.902,0.2992

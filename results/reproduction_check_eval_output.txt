@@ -1,0 +1,14 @@
+Threshold (max MCC on out-of-fold training scores): 0.3848
+Six-allele panel | Standard | ligands 951 | decoys 26752 | {'Sens.': 0.8013, 'Spec.': 0.9887, 'Acc.': 0.9823, 'MCC': 0.7488, 'AUROC': 0.9685, 'AUPRC': 0.8161}
+Six-allele panel | Anchor-matched | ligands 951 | decoys 1287 | {'Sens.': 0.8013, 'Spec.': 0.8648, 'Acc.': 0.8378, 'MCC': 0.6675, 'AUROC': 0.8977, 'AUPRC': 0.8827}
+Six-allele panel | Rare-anchor | ligands 265 | decoys 26752 | {'Sens.': 0.4528, 'Spec.': 0.9887, 'Acc.': 0.9835, 'MCC': 0.3514, 'AUROC': 0.8998, 'AUPRC': 0.3036}
+All 24 alleles | Standard | ligands 3311 | decoys 95997 | {'Sens.': 0.8013, 'Spec.': 0.9886, 'Acc.': 0.9824, 'MCC': 0.7444, 'AUROC': 0.9694, 'AUPRC': 0.8128}
+All 24 alleles | Anchor-matched | ligands 3311 | decoys 3801 | {'Sens.': 0.8013, 'Spec.': 0.8477, 'Acc.': 0.8261, 'MCC': 0.6501, 'AUROC': 0.8933, 'AUPRC': 0.8915}
+All 24 alleles | Rare-anchor | ligands 957 | decoys 95997 | {'Sens.': 0.4451, 'Spec.': 0.9886, 'Acc.': 0.9833, 'MCC': 0.3454, 'AUROC': 0.9042, 'AUPRC': 0.3002}
+
+# Reproduction check (not part of the script output)
+# Command: python code/reproduce_hlagroove_mcnn_v5_2.py --data-dir <our copy of the benchmark> --mode eval
+# The six lines above agree with the HLAGroove-MCNN+Gate rows of Table 2 (six-allele panel) and Table S8 (all 24 alleles)
+# to the four decimals printed in those tables.
+# Environment of this check: Python 3.13.18, PyTorch 2.15.0 (CPU), NumPy 2.5.3, pandas 3.0.5, scikit-learn 1.9.1.
+# These are not necessarily the versions of the original training runs.

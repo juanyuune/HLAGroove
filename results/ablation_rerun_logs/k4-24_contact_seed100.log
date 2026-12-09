@@ -1,0 +1,39 @@
+variant {'kernels': (4, 8, 16, 24), 'use_se': True, 'use_contact': True, 'use_flank_gate': False, 'groove_drop_p': 0.1}
+device cuda
+fold 0 epoch 0
+fold 0 epoch 1
+fold 0 epoch 2
+fold 0 epoch 3
+fold 0 epoch 4
+fold 0 epoch 5
+fold 1 epoch 0
+fold 1 epoch 1
+fold 1 epoch 2
+fold 1 epoch 3
+fold 1 epoch 4
+fold 1 epoch 5
+fold 2 epoch 0
+fold 2 epoch 1
+fold 2 epoch 2
+fold 2 epoch 3
+fold 2 epoch 4
+fold 2 epoch 5
+fold 3 epoch 0
+fold 3 epoch 1
+fold 3 epoch 2
+fold 3 epoch 3
+fold 3 epoch 4
+fold 3 epoch 5
+fold 4 epoch 0
+fold 4 epoch 1
+fold 4 epoch 2
+fold 4 epoch 3
+fold 4 epoch 4
+fold 4 epoch 5
+thr 0.5022691619621129
+Six-allele panel | Standard | ligands 951 | decoys 26752 | {'Sens.': 0.7834, 'Spec.': 0.9892, 'Acc.': 0.9821, 'MCC': 0.7421, 'AUROC': 0.9665, 'AUPRC': 0.8068}
+Six-allele panel | Anchor-matched | ligands 951 | decoys 1287 | {'Sens.': 0.7834, 'Spec.': 0.8679, 'Acc.': 0.832, 'MCC': 0.6549, 'AUROC': 0.8883, 'AUPRC': 0.8755}
+Six-allele panel | Rare-anchor | ligands 265 | decoys 26752 | {'Sens.': 0.4226, 'Spec.': 0.9892, 'Acc.': 0.9836, 'MCC': 0.3356, 'AUROC': 0.8916, 'AUPRC': 0.272}
+All 24 alleles | Standard | ligands 3311 | decoys 95997 | {'Sens.': 0.7816, 'Spec.': 0.9894, 'Acc.': 0.9824, 'MCC': 0.7397, 'AUROC': 0.9675, 'AUPRC': 0.8037}
+All 24 alleles | Anchor-matched | ligands 3311 | decoys 3801 | {'Sens.': 0.7816, 'Spec.': 0.8511, 'Acc.': 0.8188, 'MCC': 0.6353, 'AUROC': 0.8825, 'AUPRC': 0.8842}
+All 24 alleles | Rare-anchor | ligands 957 | decoys 95997 | {'Sens.': 0.4096, 'Spec.': 0.9894, 'Acc.': 0.9837, 'MCC': 0.3293, 'AUROC': 0.8978, 'AUPRC': 0.2694}
