@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software or its trained weights, please cite the HLAGroove-MCNN manuscript."
+title: "HLAGroove-MCNN: a groove-sequence convolutional network for HLA class I antigen presentation, evaluated with anchor-matched decoys"
+type: software
+authors:
+  - family-names: Yuune
+    given-names: Juan Peter Timothy
+    affiliation: "Yuan Ze University, Taiwan"
+  - family-names: Le
+    given-names: Van The
+    affiliation: "Yuan Ze University, Taiwan"
+  - family-names: Nguyen
+    given-names: Dinh-Quy
+    affiliation: "Yuan Ze University, Taiwan"
+  - family-names: Nguyen
+    given-names: Duc-Loc
+    affiliation: "Yuan Ze University, Taiwan"
+  - family-names: Ou
+    given-names: Yu-Yen
+    email: yien@saturn.yzu.edu.tw
+    affiliation: "Yuan Ze University, Taiwan"
+repository-code: "https://github.com/juanyuune/HLAGroove"
+license: MIT
+keywords:
+  - HLA class I
+  - antigen presentation
+  - convolutional neural network
+  - anchor-matched decoys

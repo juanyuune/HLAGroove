@@ -19,7 +19,7 @@ The model reads a peptide and the 34 contact residues of the HLA groove as one 5
 | `code/retrain_low_memory.py` | Retraining with lower memory use, a `--seed` option and switches for the Table 4 module ablations (`--kernels`, `--no-se`, `--no-contact`, `--no-flank-gate`) |
 | `code/verify_cedar_or_external.py` | Scores any external cohort CSV (columns mhc, pep, label; optional left, right) with the shipped checkpoint; for the CEDAR set once the file is available |
 | `code/anchor_only_baseline.py` | Refits the anchor-only baseline (P2 and P-omega log-odds per allele) and prints its Standard and Anchor-matched AUROC |
-| `code/imgt_10286_groove34.csv` | 34-residue groove sequences of 10,284 IPD-IMGT/HLA class I alleles (the file name keeps an earlier count) |
+| `code/imgt_10286_groove34.csv` | 34-residue groove sequences of 10,284 IPD-IMGT/HLA class I alleles (the file name keeps an earlier count); extracted from IPD-IMGT/HLA, release not recorded, see `NOTICE.md` |
 | `weights/weights_v5_2_hlagroove_mcnn_gate_uniform_5fold.pt` | Five fold models (list of state dictionaries) |
 | `results/` | Every table of the manuscript as CSV (`Table1`–`Table7`, `TableS1`–`TableS13`) and `All_Tables.xlsx` |
 | `notebooks/` | Notebook that builds the model, prints its parameter count and shows result tables; it does not retrain |
@@ -30,7 +30,7 @@ Python 3 with PyTorch, NumPy, pandas and scikit-learn (`requirements.txt`, unpin
 
 ## Data
 
-The benchmark is the public MUNIS 24-allele MS-EL set (Mendeley Data, doi: 10.17632/5w2zg5jn27.1). It is **not included** here. The script expects a directory with `baselines_el.csv` (peptide, allele, label, source protein, flanks, `no_overlap` and the reference-tool scores) and optionally `common_hla_sequence.csv`; check the file names against the Mendeley record before use. Check the data licence before redistributing any of it.
+The benchmark is the public MUNIS 24-allele MS-EL set (Mendeley Data, doi: 10.17632/5w2zg5jn27.1). It is **not included** here. The script expects a directory with `baselines_el.csv` (peptide, allele, label, source protein, flanks, `no_overlap` and the reference-tool scores) and optionally `common_hla_sequence.csv`; check the file names against the Mendeley record before use. The dataset is published under CC BY 4.0 (checked on the Mendeley record); credit the original authors if you redistribute any part of it.
 
 ## Usage
 
@@ -65,3 +65,7 @@ The experiments below were carried out in the original analysis, and their resul
 1. `bash scripts/run_ablations.sh /path/to/data` trains the six network variants with seeds 42, 100, 200, 300 and 400 (30 trainings) and prints mean and standard deviation. It was run end to end on one GPU for this release; the logs are in `results/ablation_rerun_logs/`. CUDA kernels are not fully deterministic, so a rerun can differ in the third decimal.
 2. The CEDAR cohort (original analysis; the cohort file is not in this repository): see `data/README_external_cohorts.md`.
 3. The scores of NetMHCpan-4.2 and MixMHCpred 3.0 come from the evaluation package; their versions and run dates are not recorded in the package.
+
+## Licence and citation
+
+Code is released under the MIT licence (`LICENSE`). The result tables, logs and trained weights are released under CC BY 4.0. Third-party data and tools, and the status of the IPD-IMGT/HLA extract, are described in `NOTICE.md`. A machine-readable citation is in `CITATION.cff`; the full reference will be added when the manuscript is published.
