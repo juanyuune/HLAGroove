@@ -1,6 +1,6 @@
 # External cohorts
 
-None of the external cohort files is stored in this repository. The licence and original source of the influenza A scan files must be confirmed by the authors before they are redistributed.
+None of the external cohort files is stored in this repository. The stability set and the first influenza A scan (set a, HLA-A*11:01) come from the public MUNIS data deposit (Mendeley Data, doi: 10.17632/5w2zg5jn27.1, CC BY 4.0 as stated on the deposit page); this was inferred from the matching file formats and the MUNIS score file for the same windows and was not checked against the deposit file by file. The source and licence of the four further influenza A scan files are not documented and must be confirmed by the authors before they are redistributed.
 
 | Set | Rows used | How to reproduce |
 |---|---|---|
