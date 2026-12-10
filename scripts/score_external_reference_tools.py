@@ -4,7 +4,7 @@
 Examples
   python scripts/score_external_reference_tools.py --csv flu_a11_a_test.csv --max-len 14 --mixmhc-dir mixmhc --out flu_ref_scores.csv
   python scripts/score_external_reference_tools.py --csv stability_test.csv --min-len 8 --max-len 11 --nmhome netMHCpan-4.2 --platform-dir netMHCpan-4.2/Linux_x86_64 --out stab_ref_scores.csv
-Scores kept: MixMHCpred 3.0 %Rank (lower is better) and NetMHCpan-4.2 Score_EL and %Rank_EL. See run_mixmhcpred3.py and run_netmhcpan42.py for licences.
+Rows with non-standard residues are kept in the output with empty scores and printed as a count. Scores kept: MixMHCpred 3.0 %Rank (lower is better) and NetMHCpan-4.2 Score_EL and %Rank_EL. See run_mixmhcpred3.py and run_netmhcpan42.py for licences.
 """
 import argparse, os, re, subprocess, sys, tempfile
 import pandas as pd
@@ -18,7 +18,10 @@ a = ap.parse_args()
 d = pd.read_csv(a.csv); d['pep'] = d['pep'].astype(str).str.strip().str.upper()
 d = d[d.pep.str.len().between(a.min_len, a.max_len)].reset_index(drop=True)
 d['mhc_std'] = d['mhc'].str.replace('*', '', regex=False)          # HLA-A*01:01 -> HLA-A01:01
-out = d.copy()
+bad = ~d['pep'].str.fullmatch('[ACDEFGHIKLMNPQRSTVWY]+')           # the tools reject unknown residues (X, B, Z, U ...)
+print(f'{int(bad.sum())} of {len(d)} rows have a non-standard residue and are not scored (their score columns stay empty)')
+out = d.copy()                                                      # all rows are kept in the output
+d = d[~bad].reset_index(drop=True)
 if a.mixmhc_dir:
     exe = os.path.join(os.path.abspath(a.mixmhc_dir), 'MixMHCpred'); parts = []
     for mhc, g in d.groupby('mhc_std'):
