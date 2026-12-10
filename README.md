@@ -14,6 +14,7 @@ The model reads a peptide and the 34 contact residues of the HLA groove as one 5
 | `code/reproduce_hlagroove_mcnn_v5_2.py` | Evaluation of the five fold checkpoints, and training |
 | `code/smoke_test.py` | 10-second check: parameter count, forward pass, checkpoint loading (also run by `.github/workflows/smoke.yml`) |
 | `code/homology_audit.py` | Reproduces the homology audit (identity, shared 7-mers, identical flanks; Table S1) |
+| `scripts/check_external_overlap.py` | Counts peptide-allele pairs, peptides and source proteins shared by the stability set and the first influenza A scan with the training pool (no training or scoring) |
 | `code/verify_influenza.py` | Scores the influenza A set with the shipped checkpoint (Table 7, HLAGroove row) |
 | `code/verify_stability.py` | Scores the thermal-stability set (Table 6, HLAGroove row) |
 | `code/retrain_low_memory.py` | Retraining with lower memory use, a `--seed` option and switches for the Table 4 module ablations (`--kernels`, `--no-se`, `--no-contact`, `--no-flank-gate`) |
