@@ -62,7 +62,6 @@ python code/reproduce_hlagroove_mcnn_v5_2.py --data-dir /path/to/data --mode tra
 
 **Reported from the original analysis, with the underlying files not in this repository.**
 - The NCI CEDAR neoantigen cohort of Table 6, with the scores of every method on it (see `data/README_external_cohorts.md`).
-- The corpus-scaling analysis and the larger-model combination with MUNIS on influenza A (Table S3). The larger model was trained on a corpus of 734,084 pairs and 188 alleles that is not reconstructed here.
 - The versions and run dates of the original NetMHCpan-4.2 and MixMHCpred 3.0 runs.
 
 ## Licence and citation
