@@ -1,4 +1,4 @@
-"""Hybrid of HLAGroove-MCNN+Gate and MUNIS (Table S3 row 'Hybrid'): logit blend alpha*MUNIS + (1-alpha)*HLAGroove, alpha chosen on the
+"""Hybrid of HLAGroove-MCNN+Gate and MUNIS (Table S4 row 'Hybrid'): logit blend alpha*MUNIS + (1-alpha)*HLAGroove, alpha chosen on the
 out-of-fold anchor-matched tier of the training pool (grid 0.1-0.9 in steps of 0.05), then applied to the test set.
 Out-of-fold scores come from the five shipped fold checkpoints (fold f scored on the proteins of fold f; folds as in retrain_low_memory.py).
 Usage: python code/hybrid_check.py --data-dir DIR   (DIR holds baselines_el.csv, common_hla_sequence.csv, munis_el.csv)"""

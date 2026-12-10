@@ -1,6 +1,6 @@
 """Mean and standard deviation over seeds of the AUROC on the Standard, Anchor-matched and Rare-anchor tiers
 (six-allele panel and all 24 alleles) for every variant log in runs/ (written by run_ablations.sh).
-Compare with Table 4 (single run) and Table S4 (five seeds, original analysis)."""
+Compare with Table 4 (single run) and Table S3 (five seeds, original analysis)."""
 import re, sys, glob, collections, statistics as st
 runs = collections.defaultdict(lambda: collections.defaultdict(list))
 for f in sorted(glob.glob(sys.argv[1] + "/*_seed*.log")):

@@ -22,6 +22,7 @@ The model reads a peptide and the 34 contact residues of the HLA groove as one 5
 | `code/anchor_only_baseline.py` | Refits the anchor-only baseline (P2 and P-omega log-odds per allele) and prints its Standard and Anchor-matched AUROC |
 | `code/imgt_10286_groove34.csv` | 34-residue groove sequences of 10,284 IPD-IMGT/HLA class I alleles (the file name keeps an earlier count); extracted from IPD-IMGT/HLA, release not recorded, see `NOTICE.md` |
 | `scripts/run_mixmhcpred3.py`, `scripts/run_netmhcpan42.py`, `scripts/score_external_reference_tools.py` | Run MixMHCpred 3.0 and NetMHCpan-4.2 on the benchmark, the influenza A scan and the stability set (the tools are not included) |
+| `scripts/summarize_runs.py`, `scripts/summarize_scan.py` | Summarise the logs of the ablation runs (mean and standard deviation over seeds) and of the kernel-width scan |
 | `scripts/evaluate_reference_scores.py`, `scripts/make_reference_rerun_table.py` | Three-tier evaluation of a tool's scores with the manuscript protocol, and the comparison of Table S14 |
 | `weights/weights_v5_2_hlagroove_mcnn_gate_uniform_5fold.pt` | Five fold models (list of state dictionaries) |
 | `results/` | Every table of the manuscript as CSV (`Table1`–`Table7`, `TableS1`–`TableS14`) and `All_Tables.xlsx` |
@@ -56,7 +57,7 @@ python code/reproduce_hlagroove_mcnn_v5_2.py --data-dir /path/to/data --mode tra
 - Three-tier evaluation of the shipped checkpoints (Tables 2 and S8), homology audit (S1), anchor-only baseline, influenza A and thermal-stability rows of HLAGroove (Tables 6 and 7).
 - Module ablation with five new seeds (`scripts/run_ablations.sh`; Table S12, logs in `results/ablation_rerun_logs/`). CUDA kernels are not fully deterministic, so a rerun can differ in the third decimal.
 - Kernel-width scan (`scripts/run_kernel_scan.sh`; Table S11), input and loss variants (`scripts/run_input_loss_variants.sh`; Table S10).
-- Logit blend with MUNIS (`code/hybrid_check.py`; Table S3, 'Hybrid'): blend weight 0.55, anchor-matched AUROC 0.8998 on the panel and 0.8910 over 24 alleles, equal to Table S3.
+- Logit blend with MUNIS (`code/hybrid_check.py`; Table S4, 'Hybrid'): blend weight 0.55, anchor-matched AUROC 0.8998 on the panel and 0.8910 over 24 alleles, equal to Table S3.
 - Reference tools (Table S14; scores in `results/reference_tool_scores/`, versions in `results/reference_tool_versions.txt`): MixMHCpred 3.0 reproduces every reported value; NetMHCpan-4.2 (version 4.2f) agrees in AUROC to within 0.0012 on the benchmark and 0.0001 on influenza A, and is 0.0105 higher on the 370-complex stability set. Its MCC with a threshold chosen on the training pool is 0.02-0.04 higher than the reported MCC, so the original threshold rule for that tool is not the one used here.
 - Four further influenza A scans (Table 6; `results/external_cohort_summary.csv`, `results/external_cohort_audit.csv`): scored on 10 December 2026 with the shipped checkpoint (threshold 0.3848), MixMHCpred 3.0 (commit c29e4db) and NetMHCpan-4.2 (version 4.2e, a native x86-64 copy; Table S14 used 4.2f). The cohort files are not redistributed; `data/README_external_cohorts.md` lists the commands.
 - Reference predictors and paired bootstrap (1,000 protein-clustered resamples, seed 42): recomputed outside the repository; identical on the six-allele panel and within 0.002 on all 24 alleles.
