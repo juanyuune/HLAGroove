@@ -26,8 +26,8 @@ for tool, (ev, flu, stab, col) in tools.items():
             rows.append([tool, panel, tier, r.AUROC, n.AUROC, r.AUPRC, n.AUPRC, r['MCC'], n['MCC']])
     f = pd.read_csv(flu); r = t7[(t7.Model == tool) & (t7.Tier == 'Standard')].iloc[0]
     rows.append([tool, 'Influenza A (HLA-A*11:01)', 'Standard', r.AUROC, round(roc_auc_score(f.label, -f[col]), 4), r.AUPRC, round(average_precision_score(f.label, -f[col]), 4), r['MCC'], None])
-    s = pd.read_csv(stab); y = (s.label > 0.5).astype(int); r = t6[(t6.Model == tool) & t6.Cohort.str.startswith('pMHC_Thermal')].iloc[0]
-    rows.append([tool, 'Thermal stability (17 alleles)', '-', r.AUROC, round(roc_auc_score(y, -s[col]), 4), r.AUPRC, round(average_precision_score(y, -s[col]), 4), r['MCC'], None])
+    s = pd.read_csv(stab); y = (s.label > 0.5).astype(int); r = t6[(t6.Model == tool) & t6.Cohort.str.startswith('pMHC_Stab')].iloc[0]
+    rows.append([tool, 'Peptide-HLA stability (17 alleles)', '-', r.AUROC, round(roc_auc_score(y, -s[col]), 4), r.AUPRC, round(average_precision_score(y, -s[col]), 4), r['MCC'], None])
 out = pd.DataFrame(rows, columns=['Tool', 'Set', 'Tier', 'AUROC reported', 'AUROC rerun', 'AUPRC reported', 'AUPRC rerun', 'MCC reported', 'MCC rerun'])
 out['Tool'] = out['Tool'].replace({'NetMHCpan-4.2': 'NetMHCpan-4.2 (4.2f)', 'MixMHCpred 3.0': 'MixMHCpred 3.0'})
 out.to_csv(a.out, index=False); print(out.to_string())

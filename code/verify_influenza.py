@@ -3,7 +3,7 @@
 Needs baselines_el.csv (training pool, for flank tables and the MCC threshold), common_hla_sequence.csv and
 baselines_flu_a11_a.csv in --data-dir. Expected: 40,109 windows, 158 ligands, AUROC 0.8711, AUPRC 0.1205,
 sensitivity 0.481, specificity 0.9802 (threshold about 0.385). Takes about 4 min on CPU.
-The four further influenza A scans of Table 6 are scored by code/score_external_hlagroove.py and scripts/summarize_external_cohorts.py; the thermal-stability set by code/verify_stability.py.
+The four further influenza A scans of Table 6 are scored by code/score_external_hlagroove.py and scripts/summarize_external_cohorts.py; the stability-assay set by code/verify_stability.py.
 """
 import argparse,os,sys,numpy as np,pandas as pd,torch
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
