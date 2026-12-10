@@ -17,7 +17,8 @@ The model reads a peptide and the 34 contact residues of the HLA groove as one 5
 | `code/verify_influenza.py` | Scores the influenza A set with the shipped checkpoint (Table 7, HLAGroove row) |
 | `code/verify_stability.py` | Scores the thermal-stability set (Table 6, HLAGroove row) |
 | `code/retrain_low_memory.py` | Retraining with lower memory use, a `--seed` option and switches for the Table 4 module ablations (`--kernels`, `--no-se`, `--no-contact`, `--no-flank-gate`) |
-| `code/verify_cedar_or_external.py` | Scores any external cohort CSV (columns mhc, pep, label; optional left, right) with the shipped checkpoint; for the CEDAR set once the file is available |
+| `code/verify_external_cohort.py`, `code/score_external_hlagroove.py` | Score external cohort CSVs (columns mhc, pep, label; optional left, right) with the shipped checkpoint; the second writes one score per row |
+| `scripts/prepare_external_cohorts.py`, `scripts/summarize_external_cohorts.py`, `scripts/inspect_cohort_files.py` | Audit and prepare the influenza A scans (length filter, duplicates, overlap with the training pool); summarise AUROC and AUPRC with bootstrap intervals and paired differences; print the layout of a candidate cohort file |
 | `code/anchor_only_baseline.py` | Refits the anchor-only baseline (P2 and P-omega log-odds per allele) and prints its Standard and Anchor-matched AUROC |
 | `code/imgt_10286_groove34.csv` | 34-residue groove sequences of 10,284 IPD-IMGT/HLA class I alleles (the file name keeps an earlier count); extracted from IPD-IMGT/HLA, release not recorded, see `NOTICE.md` |
 | `scripts/run_mixmhcpred3.py`, `scripts/run_netmhcpan42.py`, `scripts/score_external_reference_tools.py` | Run MixMHCpred 3.0 and NetMHCpan-4.2 on the benchmark, the influenza A scan and the stability set (the tools are not included) |
@@ -57,11 +58,11 @@ python code/reproduce_hlagroove_mcnn_v5_2.py --data-dir /path/to/data --mode tra
 - Kernel-width scan (`scripts/run_kernel_scan.sh`; Table S11), input and loss variants (`scripts/run_input_loss_variants.sh`; Table S10).
 - Logit blend with MUNIS (`code/hybrid_check.py`; Table S3, 'Hybrid'): blend weight 0.55, anchor-matched AUROC 0.8998 on the panel and 0.8910 over 24 alleles, equal to Table S3.
 - Reference tools (Table S14; scores in `results/reference_tool_scores/`, versions in `results/reference_tool_versions.txt`): MixMHCpred 3.0 reproduces every reported value; NetMHCpan-4.2 (version 4.2f) agrees in AUROC to within 0.0012 on the benchmark and 0.0001 on influenza A, and is 0.0105 higher on the 370-complex stability set. Its MCC with a threshold chosen on the training pool is 0.02-0.04 higher than the reported MCC, so the original threshold rule for that tool is not the one used here.
+- Four further influenza A scans (Table 6; `results/external_cohort_summary.csv`, `results/external_cohort_audit.csv`): scored on 10 December 2026 with the shipped checkpoint (threshold 0.3848), MixMHCpred 3.0 (commit c29e4db) and NetMHCpan-4.2 (version 4.2e, a native x86-64 copy; Table S14 used 4.2f). The cohort files are not redistributed; `data/README_external_cohorts.md` lists the commands.
 - Reference predictors and paired bootstrap (1,000 protein-clustered resamples, seed 42): recomputed outside the repository; identical on the six-allele panel and within 0.002 on all 24 alleles.
 - Anchor-only baseline (`code/anchor_only_baseline.py`): agrees with the tables to four decimals on the Anchor-matched tier and within 0.0001 on the Standard tier.
 
 **Reported from the original analysis, with the underlying files not in this repository.**
-- The NCI CEDAR neoantigen cohort of Table 6, with the scores of every method on it (see `data/README_external_cohorts.md`).
 - The versions and run dates of the original NetMHCpan-4.2 and MixMHCpred 3.0 runs.
 
 ## Licence and citation

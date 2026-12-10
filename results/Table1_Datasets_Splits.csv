@@ -6,6 +6,9 @@ Controlled MUNIS Benchmark (24 alleles),"Training pool (Even-parity proteins, 8-
 "Test set, Taiwanese 6-allele panel",Standard (N1),27703,951,6
 "Test set, Taiwanese 6-allele panel",Anchor-matched (N3),2238,951,6
 "Test set, Taiwanese 6-allele panel",Rare-anchor (<6%),27017,265,6
-External independent validation,NCI CEDAR somatic cancer neoantigens (19 in-panel / 37 unseen HLA-B/C alleles),1649,1264,56
+External independent validation,"Influenza A scan, HLA-A*02:01 (8-14mers)",34915,72,1
+External independent validation,"Influenza A scan a, HLA-A*24:02 (8-14mers)",31960,58,1
+External independent validation,"Influenza A scan b, HLA-A*24:02 (8-14mers)",38112,54,1
+External independent validation,"Influenza A scan b, HLA-A*11:01 (8-14mers)",38780,114,1
 External independent validation,pMHC thermal stability (8-11mers),370,188,17
 External independent validation,"Influenza A MS-EL whole-proteome (HLA-A*11:01, 8-14mers)",40109,158,1

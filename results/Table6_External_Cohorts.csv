@@ -1,0 +1,17 @@
+Cohort,Model,AUROC,AUPRC,AUROC_95CI
+"Influenza A, HLA-A*02:01 (n = 34,838; 72 ligands)",HLAGroove-MCNN+Gate (24-allele train),0.9029,0.0941,"[0.8589, 0.9401]"
+"Influenza A, HLA-A*02:01 (n = 34,838; 72 ligands)",MixMHCpred 3.0,0.9592,0.194,"[0.9336, 0.9798]"
+"Influenza A, HLA-A*02:01 (n = 34,838; 72 ligands)",NetMHCpan-4.2,0.9684,0.2262,"[0.9493, 0.9838]"
+"Influenza A, HLA-A*24:02, scan a (n = 31,960; 58 ligands)",HLAGroove-MCNN+Gate (24-allele train),0.8932,0.2381,"[0.8452, 0.9333]"
+"Influenza A, HLA-A*24:02, scan a (n = 31,960; 58 ligands)",MixMHCpred 3.0,0.9115,0.2702,"[0.8664, 0.9491]"
+"Influenza A, HLA-A*24:02, scan a (n = 31,960; 58 ligands)",NetMHCpan-4.2,0.9256,0.3708,"[0.8882, 0.9548]"
+"Influenza A, HLA-A*24:02, scan b (n = 38,035; 54 ligands)",HLAGroove-MCNN+Gate (24-allele train),0.885,0.1506,"[0.8170, 0.9415]"
+"Influenza A, HLA-A*24:02, scan b (n = 38,035; 54 ligands)",MixMHCpred 3.0,0.9321,0.2903,"[0.8825, 0.9696]"
+"Influenza A, HLA-A*24:02, scan b (n = 38,035; 54 ligands)",NetMHCpan-4.2,0.9509,0.3286,"[0.9059, 0.9816]"
+"Influenza A, HLA-A*11:01, scan b (n = 38,703; 114 ligands)",HLAGroove-MCNN+Gate (24-allele train),0.848,0.1179,"[0.8034, 0.8859]"
+"Influenza A, HLA-A*11:01, scan b (n = 38,703; 114 ligands)",MixMHCpred 3.0,0.8328,0.1784,"[0.7881, 0.8740]"
+"Influenza A, HLA-A*11:01, scan b (n = 38,703; 114 ligands)",NetMHCpan-4.2,0.8667,0.1811,"[0.8248, 0.9019]"
+pMHC_Thermal_Stability (17 alleles),NetMHCpan-4.2,0.7927,0.7686,"[0.7488, 0.8365]"
+pMHC_Thermal_Stability (17 alleles),MixMHCpred 3.0,0.8088,0.7711,"[0.7613, 0.8502]"
+pMHC_Thermal_Stability (17 alleles),MUNIS,0.7898,0.7706,Reference
+pMHC_Thermal_Stability (17 alleles),HLAGroove-MCNN+Gate (24-allele train),0.6968,0.7009,"[0.6434, 0.7458]"

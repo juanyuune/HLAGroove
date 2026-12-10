@@ -1,10 +1,8 @@
-"""Scores an external cohort file (for example the NCI CEDAR mutated-neoantigen set of Table 6) with the shipped checkpoint.
+"""Scores one external cohort CSV with the shipped checkpoint and prints n, ligands, AUROC, AUPRC, sensitivity, specificity, accuracy and MCC.
 
-The CEDAR file is NOT in this repository and was not available when this release was audited, so the CEDAR rows of Table 6 have not been recomputed.
-Input: --cohort-file, a CSV with columns mhc (e.g. HLA-A*02:01), pep, label (1 = ligand/positive, 0 = negative); optional left and right (5-residue flanks).
-Without flanks the flank gate receives empty flanks, which is NOT the setting used for Table 6 if the original cohort had flanks: say which you used.
-Prints n, positives, AUROC, AUPRC, sensitivity, specificity, accuracy and MCC at the training-derived threshold, for the whole file and for alleles absent from the training pool.
-Expected for the CEDAR set of Table 6 (1,649 pairs, 1,264 positives, 56 alleles): HLAGroove AUROC 0.8116, AUPRC 0.9329, sensitivity 0.731, specificity 0.7429, MCC 0.4131.
+Input: --cohort-file, a CSV with columns mhc (e.g. HLA-A*02:01 or HLA-A02:01), pep, label (1 = ligand, 0 = decoy); optional left and right (5-residue flanks).
+Without flanks the flank gate receives empty flanks, so supply them when the cohort has them. The decision threshold is the MCC-maximising one on the training pool.
+Also prints the same statistics for alleles absent from the training pool, if there are any. For per-row scores (needed for bootstrap intervals) use code/score_external_hlagroove.py.
 """
 import argparse,sys,os,numpy as np,pandas as pd,torch
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))

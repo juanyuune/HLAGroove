@@ -1,0 +1,5 @@
+file,alleles,rows_in_file,rows_kept,ligands,duplicate_mhc_pep_rows,pairs_with_both_labels,unique_pairs,unique_pairs_also_in_training_pool
+flu_a02_test,HLA-A02:01,34915,34915,72,3789,0,31126,1
+flu_a24_a_test,HLA-A24:02,36492,31960,58,4967,0,26993,13
+flu_a24_b_test,HLA-A24:02,43512,38112,54,6909,0,31203,0
+flu_a11_b_test,HLA-A11:01,44270,38780,114,6884,0,31896,0
