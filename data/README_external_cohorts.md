@@ -6,7 +6,7 @@ None of the external cohort files is stored in this repository. The stability se
 |---|---|---|
 | Influenza A, HLA-A*11:01, set a (Table 7) | 40,109 windows, 158 ligands | `code/verify_influenza.py --data-dir ...` |
 | Peptide-HLA stability assay (Table 6) | 370 complexes, 188 positives (8-11-mers, label > 0.5) | `code/verify_stability.py --data-dir ...` |
-| Influenza A scans: HLA-A*02:01 (`flu_a02_test.csv`), HLA-A*24:02 (`flu_a24_a_test.csv`, `flu_a24_b_test.csv`), HLA-A*11:01 set b (`flu_a11_b_test.csv`) (Table 6) | 34,915 / 31,960 / 38,112 / 38,780 windows of 8-14 residues; 72 / 58 / 54 / 114 ligands | see below |
+| Four further influenza scans (Table 6): HLA-A*02:01 (`flu_a02_test.csv`, influenza B), HLA-A*24:02 (`flu_a24_a_test.csv`, influenza A; `flu_a24_b_test.csv`, influenza B), HLA-A*11:01 set b (`flu_a11_b_test.csv`, influenza B) | 34,915 / 31,960 / 38,112 / 38,780 windows of 8-14 residues; 72 / 58 / 54 / 114 ligands | see below |
 
 Columns of the scan files: `mhc, pep, prot, left, right, label, immunogenic`; `label` = 1 marks a ligand (the `immunogenic` column is not used).
 
@@ -22,3 +22,5 @@ python scripts/summarize_external_cohorts.py --scores-dir hlagroove_scores --ref
 ```
 
 The output of step 4 is `results/external_cohort_summary.csv`; the audit of step 1 is `results/external_cohort_audit.csv`. The bootstrap resamples windows within each label (2,000 resamples, seed 1); windows from one protein are not independent, so the intervals may be too narrow.
+
+Virus assignment of the four further scans: `flu_a24_a` and the first HLA-A*11:01 scan (set a) share one set of viral proteins and match an influenza A nucleoprotein sequence; `flu_a02`, `flu_a24_b` and `flu_a11_b` share another set (identical 5-residue sequence content) that includes the influenza B matrix protein 2 (BM2). The protein accessions were not mapped to strains.

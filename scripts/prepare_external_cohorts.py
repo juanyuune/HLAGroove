@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit and prepare the single-allele influenza A scan files as external presentation cohorts.
+"""Audit and prepare the single-allele influenza A and B scan files as external presentation cohorts.
 
 Input files (columns mhc, pep, left, right, label, ...) are the public MUNIS influenza files; the rule applied is the one
 used for Table 7: peptide length 8-14. For every file the script prints and saves: rows, ligands (label 1), duplicate
