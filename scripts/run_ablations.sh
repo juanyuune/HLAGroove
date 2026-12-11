@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs the five network variants of Table 4 that differ only in the network, with five seeds each (25 trainings).
+# Runs the six network variants of Tables 4 and S12 that differ only in the network (the last is the full model), with five seeds each (30 trainings).
 # Each training takes about 70 min on 2 CPU cores; on a GPU it is much faster (check that torch sees the GPU).
 # Usage: bash scripts/run_ablations.sh /path/to/data_dir   (data_dir holds baselines_el.csv and common_hla_sequence.csv)
 set -e
