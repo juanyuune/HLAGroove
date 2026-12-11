@@ -1,6 +1,6 @@
 # External cohorts
 
-None of the external cohort files is stored in this repository. The stability set and the first influenza A scan (set a, HLA-A*11:01) come from the public MUNIS data deposit (Mendeley Data, doi: 10.17632/5w2zg5jn27.1, CC BY 4.0 as stated on the deposit page). The source and licence of the four further influenza A scan files are not documented in this study, so the files are not redistributed.
+None of the external cohort files is stored in this repository. The stability set and the first influenza A scan (set a, HLA-A*11:01) come from the public MUNIS data deposit (Mendeley Data, doi: 10.17632/5w2zg5jn27.1, CC BY 4.0 as stated on the deposit page). The four further influenza scans follow the design of the MUNIS influenza test set (five immunopeptidomic datasets of influenza A and B viruses for HLA-A*02:01, HLA-A*11:01 and HLA-A*24:02), but the origin of their files was not recorded; the five files hold 473 ligands over all peptide lengths against 524 stated for that test set. They are not redistributed.
 
 | Set | Rows used | How to reproduce |
 |---|---|---|
