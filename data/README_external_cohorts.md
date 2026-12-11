@@ -1,6 +1,17 @@
 # External cohorts
 
-None of the external cohort files is stored in this repository. The stability set and the first influenza A scan (set a, HLA-A*11:01) come from the public MUNIS data deposit (Mendeley Data, doi: 10.17632/5w2zg5jn27.1, CC BY 4.0 as stated on the deposit page). The four further influenza scans follow the design of the MUNIS influenza test set (five immunopeptidomic datasets of influenza A and B viruses for HLA-A*02:01, HLA-A*11:01 and HLA-A*24:02), but the origin of their files was not recorded; the five files hold 473 ligands over all peptide lengths against 524 stated for that test set. They are not redistributed.
+None of the external cohort files is stored in this repository. The stability set and the five influenza scans are files of the public MUNIS data deposit (Mendeley Data, doi: 10.17632/5w2zg5jn27.1, CC BY 4.0 as stated on the deposit page; folder `Datasets`): `stability_test.csv`, `flu_a02_test.csv`, `flu_a11_a_test.csv`, `flu_a11_b_test.csv`, `flu_a24_a_test.csv` and `flu_a24_b_test.csv`. The SHA-256 checksums of the copies used here are identical to those listed on the deposit page (checked 11 Dec 2026):
+
+| File | SHA-256 |
+|---|---|
+| `flu_a02_test.csv` | `fe2de53dad2d0514ca39ddbdbd04486c347a6d5bc4a643ea0a06db404264693c` |
+| `flu_a11_a_test.csv` | `165ad7c8272cd325257f2d82f90a0bf11134722219b122fb42eaf9b761441d9b` |
+| `flu_a11_b_test.csv` | `38083b5842bb182b6301e226f2a3b48dca1e6edc239ffe5afd4bb37adac2fbb5` |
+| `flu_a24_a_test.csv` | `d03f66c1268f22592b60e9d37cf2a52b16656b50a3e85f34695268a6538c33a7` |
+| `flu_a24_b_test.csv` | `75af28682699547b32b237b77c56a9f8ae73d2a014fa5883946917bc7e32f1c8` |
+| `stability_test.csv` | `1c69b849647f7b20cece6cd49385c99f949e890e352e63f94079fcefadb04c60` |
+
+The files are not redistributed here. The MUNIS paper describes the influenza files as five immunopeptidomic datasets of influenza A and B viruses for HLA-A*02:01, HLA-A*11:01 and HLA-A*24:02; the five files hold 473 labelled ligands over all peptide lengths (8-15), while the paper states 524 presented peptides for the five datasets, a difference we did not resolve.
 
 | Set | Rows used | How to reproduce |
 |---|---|---|
