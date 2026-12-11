@@ -23,7 +23,7 @@ Details for readers who want to rerun individual tables. The main instructions a
 | `scripts/summarize_runs.py`, `scripts/summarize_scan.py` | Summarise the logs of the ablation runs (mean and standard deviation over seeds) and of the kernel-width scan |
 | `scripts/evaluate_reference_scores.py`, `scripts/make_reference_rerun_table.py` | Three-tier evaluation of a tool's scores with the manuscript protocol, and the comparison of Table S14 |
 | `weights/weights_v5_2_hlagroove_mcnn_gate_uniform_5fold.pt` | Five fold models (list of state dictionaries) |
-| `results/` | Every table of the manuscript as CSV (`Table1`–`Table7`, `TableS1`–`TableS14`) and `All_Tables.xlsx` |
+| `results/` | Every table of the manuscript as CSV (`Table1`–`Table8`, `TableS1`–`TableS14`) and `All_Tables.xlsx` |
 | `notebooks/` | Notebook that builds the model, prints its parameter count and shows result tables; it does not retrain |
 
 

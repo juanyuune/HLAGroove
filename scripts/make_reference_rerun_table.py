@@ -15,7 +15,7 @@ ap.add_argument('--mm-stab', required=True); ap.add_argument('--nmp-stab', requi
 ap.add_argument('--out', required=True)
 a = ap.parse_args(); R = a.results_dir
 t2 = pd.read_csv(f'{R}/Table2_Three_Tiers_Panel.csv'); s8 = pd.read_csv(f'{R}/TableS8_All24_Tiers.csv')
-t6 = pd.read_csv(f'{R}/Table6_External_Cohorts.csv'); t7 = pd.read_csv(f'{R}/Table7_Influenza_A.csv')
+t6 = pd.read_csv(f'{R}/Table7_External_Cohorts.csv'); t7 = pd.read_csv(f'{R}/Table8_Influenza_A.csv')
 tools = {'NetMHCpan-4.2': (a.nmp_eval, a.nmp_flu, a.nmp_stab, 'nmp42_rank_el'), 'MixMHCpred 3.0': (a.mm_eval, a.mm_flu, a.mm_stab, 'mixmhc3_rank')}
 rows = []
 for tool, (ev, flu, stab, col) in tools.items():

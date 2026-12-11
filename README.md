@@ -13,7 +13,7 @@ The model reads a peptide and the 34 contact residues of the HLA groove as one 5
 | `code/` | Model (`hlagroove_mcnn_v5_model.py`), evaluation and training (`reproduce_hlagroove_mcnn_v5_2.py`), homology audit, external-set scoring |
 | `scripts/` | Ablation runs, reference-tool scoring (MixMHCpred 3.0, NetMHCpan-4.2), table builders |
 | `weights/` | Five fold models of HLAGroove-MCNN+Gate (list of state dictionaries) |
-| `results/` | Every manuscript table as CSV (`Table1`-`Table7`, `TableS1`-`TableS14`), `All_Tables.xlsx` and run logs |
+| `results/` | Every manuscript table as CSV (`Table1`-`Table8`, `TableS1`-`TableS14`), `All_Tables.xlsx` and run logs |
 | `data/` | Notes on the external sets (the data are not included) |
 | `notebooks/` | Notebook that builds the model and shows result tables; it does not retrain |
 
