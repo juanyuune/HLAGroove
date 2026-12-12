@@ -12,8 +12,8 @@ Details for readers who want to rerun individual tables. The main instructions a
 | `code/smoke_test.py` | 10-second check: parameter count, forward pass, checkpoint loading (also run by `.github/workflows/smoke.yml`) |
 | `code/homology_audit.py` | Reproduces the homology audit (identity, shared 7-mers, identical flanks; Table S1) |
 | `scripts/check_external_overlap.py` | Counts peptide-allele pairs, peptides and source proteins shared by the stability set and the first influenza A scan with the training pool (no training or scoring) |
-| `code/verify_influenza.py` | Scores the influenza A set with the shipped checkpoint (Table 7, HLAGroove row) |
-| `code/verify_stability.py` | Scores the stability-assay set (Table 6, HLAGroove row) |
+| `code/verify_influenza.py` | Scores the influenza A set with the shipped checkpoint (Table 8, HLAGroove row) |
+| `code/verify_stability.py` | Scores the stability-assay set (Table 7, HLAGroove row) |
 | `code/retrain_low_memory.py` | Retraining with lower memory use, a `--seed` option and switches for the Table 4 module ablations (`--kernels`, `--no-se`, `--no-contact`, `--no-flank-gate`) |
 | `code/verify_external_cohort.py`, `code/score_external_hlagroove.py` | Score external cohort CSVs (columns mhc, pep, label; optional left, right) with the shipped checkpoint; the second writes one score per row |
 | `scripts/prepare_external_cohorts.py`, `scripts/summarize_external_cohorts.py`, `scripts/inspect_cohort_files.py` | Audit and prepare the influenza A and B scans (length filter, duplicates, overlap with the training pool); summarise AUROC and AUPRC with bootstrap intervals and paired differences; print the layout of a candidate cohort file |
@@ -29,20 +29,20 @@ Details for readers who want to rerun individual tables. The main instructions a
 
 ## Scripts for the other tables
 
-`python code/smoke_test.py` runs without data. `python code/homology_audit.py --data-dir ...` reproduces 152 ligands at identity >= 0.75, 75 sharing a 7-mer, 201 pairs (25 ligands) with an identical flank pair, and a purged subset of 98,439 pairs and 3,126 ligands (94.41%). `python code/verify_influenza.py --data-dir ...` reproduces the influenza A HLAGroove row of Table 7.
+`python code/smoke_test.py` runs without data. `python code/homology_audit.py --data-dir ...` reproduces 152 ligands at identity >= 0.75, 75 sharing a 7-mer, 201 pairs (25 ligands) with an identical flank pair, and a purged subset of 98,439 pairs and 3,126 ligands (94.41%). `python code/verify_influenza.py --data-dir ...` reproduces the influenza A HLAGroove row of Table 8.
 
-`python code/verify_stability.py --data-dir ...` reproduces the stability-assay HLAGroove row of Table 6 (8-11-mers, label > 0.5: 370 complexes, 188 positives). A retraining with seed 42 (`code/retrain_low_memory.py`; the original `--mode train` needs more than 8 GB of RAM) gave all six tier AUROCs within 0.002 of the shipped checkpoint (`results/retrain_seed42_check_output.txt`).
+`python code/verify_stability.py --data-dir ...` reproduces the stability-assay HLAGroove row of Table 7 (8-11-mers, label > 0.5: 370 complexes, 188 positives). A retraining with seed 42 (`code/retrain_low_memory.py`; the original `--mode train` needs more than 8 GB of RAM) gave all six tier AUROCs within 0.002 of the shipped checkpoint (`results/retrain_seed42_check_output.txt`).
 
 
 ## Reproducibility status
 
 Rerun for this release with the scripts in this repository:
-- Three-tier evaluation of the shipped checkpoints (Tables 2 and S8), homology audit (S1), anchor-only baseline, influenza A and stability-assay rows of HLAGroove (Tables 6 and 7).
+- Three-tier evaluation of the shipped checkpoints (Tables 2 and S8), homology audit (S1), anchor-only baseline, influenza A and stability-assay rows of HLAGroove (Tables 8 and 7).
 - Module ablation with five new seeds (`scripts/run_ablations.sh`; Table S12, logs in `results/ablation_rerun_logs/`). CUDA kernels are not fully deterministic, so a rerun can differ in the third decimal.
 - Kernel-width scan (`scripts/run_kernel_scan.sh`; Table S11), input and loss variants (`scripts/run_input_loss_variants.sh`; Table S10).
-- Logit blend with MUNIS (`code/hybrid_check.py`; Table S4, 'Hybrid'): blend weight 0.55, anchor-matched AUROC 0.8998 on the panel and 0.8910 over 24 alleles, equal to Table S3.
+- Logit blend with MUNIS (`code/hybrid_check.py`; Table S4, 'Hybrid'): blend weight 0.55, anchor-matched AUROC 0.8998 on the panel and 0.8910 over 24 alleles, equal to the values in Table S4.
 - Reference tools (Table S14; scores in `results/reference_tool_scores/`, versions in `results/reference_tool_versions.txt`): MixMHCpred 3.0 reproduces every reported value; NetMHCpan-4.2 (version 4.2f) agrees in AUROC to within 0.0012 on the benchmark and 0.0001 on influenza A, and is 0.0105 higher on the 370-complex stability set. Its MCC with a threshold chosen on the training pool is 0.02-0.04 higher than the reported MCC, so the original threshold rule for that tool is not the one used here.
-- Four further influenza scans (one influenza A, three influenza B; Table 6; `results/external_cohort_summary.csv`, `results/external_cohort_audit.csv`): scored on 10 December 2026 with the shipped checkpoint (threshold 0.3848), MixMHCpred 3.0 (commit c29e4db) and NetMHCpan-4.2 (version 4.2e, a native x86-64 copy; Table S14 used 4.2f). The cohort files are not redistributed; `data/README_external_cohorts.md` lists the commands.
+- Four further influenza scans (one influenza A, three influenza B; Table 7; `results/external_cohort_summary.csv`, `results/external_cohort_audit.csv`): scored on 10 December 2026 with the shipped checkpoint (threshold 0.3848), MixMHCpred 3.0 (commit c29e4db) and NetMHCpan-4.2 (version 4.2e, a native x86-64 copy; Table S14 used 4.2f). The cohort files are not redistributed; `data/README_external_cohorts.md` lists the commands.
 - Reference predictors and paired bootstrap (1,000 protein-clustered resamples, seed 42): recomputed outside the repository; identical on the six-allele panel and within 0.002 on all 24 alleles.
 - Anchor-only baseline (`code/anchor_only_baseline.py`): agrees with the tables to four decimals on the Anchor-matched tier and within 0.0001 on the Standard tier.
 

@@ -1,4 +1,4 @@
-"""Scores the stability-assay set (Table 6, HLAGroove row) with the shipped checkpoint.
+"""Scores the stability-assay set (Table 7, HLAGroove row) with the shipped checkpoint.
 
 Cohort rule (recovered for this release): keep 8-11-mers of stability_test.csv (370 complexes, 17 alleles) and call a complex stable when label > 0.5 (188 positives).
 Expected: AUROC 0.6968, AUPRC 0.7009, sensitivity 0.6596, specificity 0.6099, accuracy 0.6351, MCC 0.2698. About 4 min on CPU.

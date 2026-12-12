@@ -15,9 +15,9 @@ The files are not redistributed here. The MUNIS paper describes the influenza fi
 
 | Set | Rows used | How to reproduce |
 |---|---|---|
-| Influenza A, HLA-A*11:01, set a (Table 7) | 40,109 windows, 158 ligands | `code/verify_influenza.py --data-dir ...` |
-| Peptide-HLA stability assay (Table 6) | 370 complexes, 188 positives (8-11-mers, label > 0.5) | `code/verify_stability.py --data-dir ...` |
-| Four further influenza scans (Table 6): HLA-A*02:01 (`flu_a02_test.csv`, influenza B), HLA-A*24:02 (`flu_a24_a_test.csv`, influenza A; `flu_a24_b_test.csv`, influenza B), HLA-A*11:01 set b (`flu_a11_b_test.csv`, influenza B) | 34,915 / 31,960 / 38,112 / 38,780 windows of 8-14 residues; 72 / 58 / 54 / 114 ligands | see below |
+| Influenza A, HLA-A*11:01, set a (Table 8) | 40,109 windows, 158 ligands | `code/verify_influenza.py --data-dir ...` |
+| Peptide-HLA stability assay (Table 7) | 370 complexes, 188 positives (8-11-mers, label > 0.5) | `code/verify_stability.py --data-dir ...` |
+| Four further influenza scans (Table 7): HLA-A*02:01 (`flu_a02_test.csv`, influenza B), HLA-A*24:02 (`flu_a24_a_test.csv`, influenza A; `flu_a24_b_test.csv`, influenza B), HLA-A*11:01 set b (`flu_a11_b_test.csv`, influenza B) | 34,915 / 31,960 / 38,112 / 38,780 windows of 8-14 residues; 72 / 58 / 54 / 114 ligands | see below |
 
 Columns of the scan files: `mhc, pep, prot, left, right, label, immunogenic`; `label` = 1 marks a ligand (the `immunogenic` column is not used).
 

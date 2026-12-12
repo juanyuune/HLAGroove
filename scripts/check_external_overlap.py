@@ -1,4 +1,4 @@
-"""Overlap of the stability-assay set and the first influenza A scan (Table 7) with the training pool.
+"""Overlap of the stability-assay set and the first influenza A scan (Tables 7 and 8) with the training pool.
 
 Training pool = baselines_el.csv rows whose source-protein parity (sum of character codes mod 2) is 0, as in the
 reproduction scripts. Reports peptide-allele pairs, peptides and source proteins shared with the training pool.
