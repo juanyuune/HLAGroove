@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-HLAGroove-MCNN v5.2: Unaveraged 34-Residue Groove Sequences, Cross-Boundary Multi-Window
-Convolutions, Pocket-Peptide Contact Module (elementwise products and attention), and Isolated
-Peptide-Free Flanking Cleavage Gate (Trained with Standard Unweighted BCEWithLogitsLoss).
+HLAGroove-MCNN v5.2: model definition.
+
+The input is a 52-channel, 48-position tensor (12 peptide slots, 2 separators and the 34 groove
+contact residues). The network has multi-window convolutions with squeeze-and-excitation, a
+pocket-peptide contact module, and a gate that adds a score computed from the flanking residues of
+the peptide. It is trained with unweighted binary cross-entropy (BCEWithLogitsLoss).
 
 Authors: Yu-Yen Ou*, Juan Peter Timothy Yuune, Van The Le, Dinh-Quy Nguyen, Duc-Loc Nguyen
 Department of Computer Science and Engineering & Graduate Program in Biomedical Informatics,
