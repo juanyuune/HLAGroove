@@ -1,20 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-HLAGroove-MCNN v5.2: model definition.
+"""HLAGroove-MCNN v5.2 model: peptide-groove input, multi-window convolutions, contact module, flank gate.
 
-The input is a 52-channel, 48-position tensor (12 peptide slots, 2 separators and the 34 groove
-contact residues). The network has multi-window convolutions with squeeze-and-excitation, a
-pocket-peptide contact module, and a gate that adds a score computed from the flanking residues of
-the peptide. It is trained with unweighted binary cross-entropy (BCEWithLogitsLoss).
-
-Authors: Yu-Yen Ou*, Juan Peter Timothy Yuune, Van The Le, Dinh-Quy Nguyen, Duc-Loc Nguyen
-Department of Computer Science and Engineering & Graduate Program in Biomedical Informatics,
-Yuan Ze University, Chung-Li, 32003, Taiwan.
-Corresponding author: yien@saturn.yzu.edu.tw
+Authors: Yu-Yen Ou*, Juan Peter Timothy Yuune, Van The Le, Dinh-Quy Nguyen, Duc-Loc Nguyen (Yuan Ze University, Taiwan)
+*Corresponding author: yien@saturn.yzu.edu.tw
 """
 
-import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -35,9 +26,17 @@ POCKET_D_IDX  = [20, 21, 28, 30]                         # P3 secondary anchor (
 POCKET_CE_IDX = [1, 10, 11, 12, 19, 21, 25, 26, 27, 28]  # Central residues (slots 3..8 in the contact module; slot 9 is not assigned to a pocket)
 POCKET_F_IDX  = [12, 14, 15, 16, 17, 18, 22, 23, 24, 25] # P_{Omega-1}, P_Omega primary anchor (slots 10, 11)
 
+# Layout of the input tensor x of shape (batch, 52, 48)
+N_CHANNELS = 52      # 49 embedding channels followed by 3 region channels
+N_EMBED = 49         # channels that hold residue embeddings
+N_PEPTIDE = 12       # peptide slots; positions 12 and 13 are separators
+N_GROOVE = 34        # groove contact residues
+PEPTIDE = slice(0, N_PEPTIDE)
+GROOVE = slice(14, 14 + N_GROOVE)
+
 
 class SamePadConv1d(nn.Module):
-    """Exact length-preserving 1D convolution supporting both odd and even kernel widths."""
+    """Length-preserving 1D convolution that accepts odd and even kernel widths."""
     def __init__(self, in_ch: int, out_ch: int, k: int):
         super().__init__()
         self.pad_left = (k - 1) // 2
@@ -51,12 +50,14 @@ class SamePadConv1d(nn.Module):
 
 
 class HLAGrooveMCNNv5(nn.Module):
-    """
-    HLAGroove-MCNN+Gate Architecture (846,845 parameters):
-      - Input x: (B, 52, 48) [12 canonical peptide slots + 2 boundary separators + 34 groove contact positions]
-      - Input pf9: (B, 9) peptide physicochemical & continuous polymer loop-bulge length basis
-      - Optional fl_pack: (B, 302) strictly peptide-free 5+5 N/C flanking sequence + fold-local log-odds
-      - Trained end-to-end with standard unweighted binary cross-entropy loss (F.binary_cross_entropy_with_logits).
+    """HLAGroove-MCNN+Gate (846,845 parameters with the default settings).
+
+    Inputs:
+      x        (B, 52, 48)  12 peptide slots, 2 separators, 34 groove positions
+      pf9      (B, 9)       peptide-level features (physicochemical and length-related)
+      fl_pack  (B, 302)     optional: 29 x 10 flank tensor (5 residues on each side of the peptide, 290 values)
+                            followed by 12 log-odds values fitted on the training folds
+    Output: one logit per peptide-allele pair. Trained with unweighted binary cross-entropy.
     """
     def __init__(
         self,
@@ -73,7 +74,8 @@ class HLAGrooveMCNNv5(nn.Module):
         self.use_flank_gate = use_flank_gate
         self.groove_drop_p = groove_drop_p
 
-        self.branches = nn.ModuleList([SamePadConv1d(52, filters_per_window, k) for k in kernels])
+        # Multi-window convolutions, then a residual convolution and squeeze-and-excitation
+        self.branches = nn.ModuleList([SamePadConv1d(N_CHANNELS, filters_per_window, k) for k in kernels])
         tot_ch = filters_per_window * len(kernels)
         self.bn1 = nn.BatchNorm1d(tot_ch)
         self.proj_res = nn.Conv1d(tot_ch, 128, kernel_size=1)
@@ -83,17 +85,20 @@ class HLAGrooveMCNNv5(nn.Module):
             self.se1 = nn.Linear(128, 32)
             self.se2 = nn.Linear(32, 128)
 
+        # Per-position projections of the peptide and groove parts
         self.pep_pos_proj = nn.Conv1d(128, 24, kernel_size=1)
         self.grv_pos_proj = nn.Conv1d(128, 8, kernel_size=1)
 
+        # Contact module: peptide queries against groove keys and values
         contact_dim = 0
         if use_contact:
-            self.q_pep = nn.Conv1d(49 + 128, 32, kernel_size=1)
-            self.k_grv = nn.Conv1d(49 + 128, 32, kernel_size=1)
-            self.v_grv = nn.Conv1d(49 + 128, 16, kernel_size=1)
-            contact_dim = 5 * 32 + 12 * 16
+            self.q_pep = nn.Conv1d(N_EMBED + 128, 32, kernel_size=1)
+            self.k_grv = nn.Conv1d(N_EMBED + 128, 32, kernel_size=1)
+            self.v_grv = nn.Conv1d(N_EMBED + 128, 16, kernel_size=1)
+            contact_dim = 5 * 32 + N_PEPTIDE * 16
 
-        head_in = 128 * 3 + (24 * 12) + (8 * 34) + contact_dim + 9
+        # Read-out: pooled features, per-position features, contact features and pf9
+        head_in = 128 * 3 + (24 * N_PEPTIDE) + (8 * N_GROOVE) + contact_dim + 9
         self.head = nn.Sequential(
             nn.LayerNorm(head_in),
             nn.Dropout(0.20),
@@ -104,6 +109,8 @@ class HLAGrooveMCNNv5(nn.Module):
             nn.GELU(),
             nn.Linear(64, 1),
         )
+
+        # Flank gate: a second score from the flanking residues, added with a learned weight
         if use_flank_gate:
             self.fl_conv = nn.Sequential(
                 nn.Conv1d(29, 32, kernel_size=3, padding=1),
@@ -121,11 +128,36 @@ class HLAGrooveMCNNv5(nn.Module):
             )
             self.alpha_raw = nn.Parameter(torch.tensor(-0.5))
 
+    def _contact_features(self, x: torch.Tensor, h: torch.Tensor) -> list:
+        """Peptide-groove contact features: one product per pocket, plus attended groove values."""
+        pep_cat = torch.cat([x[:, :N_EMBED, PEPTIDE], h[:, :, PEPTIDE]], dim=1)
+        grv_cat = torch.cat([x[:, :N_EMBED, GROOVE], h[:, :, GROOVE]], dim=1)
+        qp = F.normalize(self.q_pep(pep_cat), dim=1)
+        kg = F.normalize(self.k_grv(grv_cat), dim=1)
+        vg = self.v_grv(grv_cat)
+
+        c_pa  = qp[:, :, 0] * kg[:, :, POCKET_A_IDX].mean(dim=-1)
+        c_pb  = qp[:, :, 1] * kg[:, :, POCKET_B_IDX].mean(dim=-1)
+        c_pd  = qp[:, :, 2] * kg[:, :, POCKET_D_IDX].mean(dim=-1)
+        c_pce = qp[:, :, 3:9].mean(dim=-1) * kg[:, :, POCKET_CE_IDX].mean(dim=-1)
+        c_pf  = qp[:, :, 10:12].mean(dim=-1) * kg[:, :, POCKET_F_IDX].mean(dim=-1)
+
+        attn = torch.softmax(torch.einsum("bci,bcj->bij", qp, kg) * 4.0, dim=-1)
+        attended_v = torch.einsum("bij,bcj->bic", attn, vg).flatten(1)
+        return [c_pa, c_pb, c_pd, c_pce, c_pf, attended_v]
+
+    def _flank_score(self, fl_pack: torch.Tensor) -> torch.Tensor:
+        fl_seq = fl_pack[:, :290].view(-1, 29, 10)
+        fl_lo = fl_pack[:, 290:]
+        hf = self.fl_conv(fl_seq).flatten(1)
+        return self.fl_head(torch.cat([hf, fl_lo], dim=-1)).squeeze(-1)
+
     def forward(self, x: torch.Tensor, pf9: torch.Tensor, fl_pack: torch.Tensor = None) -> torch.Tensor:
+        # Training only: randomly blank whole groove positions
         if self.training and self.groove_drop_p > 0.0:
-            keep = (torch.rand((x.size(0), 1, 34), device=x.device) >= self.groove_drop_p).to(x.dtype)
+            keep = (torch.rand((x.size(0), 1, N_GROOVE), device=x.device) >= self.groove_drop_p).to(x.dtype)
             x = x.clone()
-            x[:, :49, 14:48] = x[:, :49, 14:48] * keep
+            x[:, :N_EMBED, GROOVE] = x[:, :N_EMBED, GROOVE] * keep
 
         h1 = self.bn1(torch.cat([F.gelu(b(x)) for b in self.branches], dim=1))
         h = self.bn2(F.gelu(self.conv2(h1)) + self.proj_res(h1))
@@ -133,40 +165,21 @@ class HLAGrooveMCNNv5(nn.Module):
             w = torch.sigmoid(self.se2(F.gelu(self.se1(h.mean(dim=-1))))).unsqueeze(-1)
             h = h * w
 
-        p_pos = F.gelu(self.pep_pos_proj(h[:, :, :12])).flatten(1)
-        g_pos = F.gelu(self.grv_pos_proj(h[:, :, 14:48])).flatten(1)
+        p_pos = F.gelu(self.pep_pos_proj(h[:, :, PEPTIDE])).flatten(1)
+        g_pos = F.gelu(self.grv_pos_proj(h[:, :, GROOVE])).flatten(1)
 
         parts = [
-            h[:, :, :12].mean(dim=-1),
-            h[:, :, :12].amax(dim=-1),
-            h[:, :, 14:48].mean(dim=-1),
+            h[:, :, PEPTIDE].mean(dim=-1),
+            h[:, :, PEPTIDE].amax(dim=-1),
+            h[:, :, GROOVE].mean(dim=-1),
             p_pos,
             g_pos,
         ]
         if self.use_contact:
-            pep_cat = torch.cat([x[:, :49, :12], h[:, :, :12]], dim=1)
-            grv_cat = torch.cat([x[:, :49, 14:48], h[:, :, 14:48]], dim=1)
-            qp = F.normalize(self.q_pep(pep_cat), dim=1)
-            kg = F.normalize(self.k_grv(grv_cat), dim=1)
-            vg = self.v_grv(grv_cat)
-
-            c_pa  = qp[:, :, 0] * kg[:, :, POCKET_A_IDX].mean(dim=-1)
-            c_pb  = qp[:, :, 1] * kg[:, :, POCKET_B_IDX].mean(dim=-1)
-            c_pd  = qp[:, :, 2] * kg[:, :, POCKET_D_IDX].mean(dim=-1)
-            c_pce = qp[:, :, 3:9].mean(dim=-1) * kg[:, :, POCKET_CE_IDX].mean(dim=-1)
-            c_pf  = qp[:, :, 10:12].mean(dim=-1) * kg[:, :, POCKET_F_IDX].mean(dim=-1)
-
-            attn = torch.softmax(torch.einsum("bci,bcj->bij", qp, kg) * 4.0, dim=-1)
-            attended_v = torch.einsum("bij,bcj->bic", attn, vg).flatten(1)
-            parts.extend([c_pa, c_pb, c_pd, c_pce, c_pf, attended_v])
-
+            parts.extend(self._contact_features(x, h))
         parts.append(pf9)
         s_groove = self.head(torch.cat(parts, dim=-1)).squeeze(-1)
 
         if self.use_flank_gate and fl_pack is not None:
-            fl_seq = fl_pack[:, :290].view(-1, 29, 10)
-            fl_lo = fl_pack[:, 290:]
-            hf = self.fl_conv(fl_seq).flatten(1)
-            s_flank = self.fl_head(torch.cat([hf, fl_lo], dim=-1)).squeeze(-1)
-            return s_groove + F.softplus(self.alpha_raw) * s_flank
+            return s_groove + F.softplus(self.alpha_raw) * self._flank_score(fl_pack)
         return s_groove
