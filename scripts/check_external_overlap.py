@@ -1,20 +1,52 @@
+#!/usr/bin/env python3
 """Overlap of the stability-assay set and the first influenza A scan (Tables 7 and 8) with the training pool.
-
-Training pool = baselines_el.csv rows whose source-protein parity (sum of character codes mod 2) is 0, as in the
-reproduction scripts. Reports peptide-allele pairs, peptides and source proteins shared with the training pool.
-Usage: python scripts/check_external_overlap.py --data-dir DIR   (DIR holds baselines_el.csv, stability_test.csv,
-baselines_flu_a11_a.csv). Reads files only; trains and scores nothing.
+Training pool = rows of baselines_el.csv whose source-protein parity (sum of character codes mod 2) is 0, as in the reproduction scripts.
+Reports the peptide-allele pairs, peptides and source proteins shared with the training pool; reads files only, trains and scores nothing.
+Usage: python scripts/check_external_overlap.py --data-dir DIR   (DIR holds baselines_el.csv, stability_test.csv, baselines_flu_a11_a.csv)
 """
-import argparse, pandas as pd
-ap = argparse.ArgumentParser(); ap.add_argument('--data-dir', required=True); D = ap.parse_args().data_dir
-b = pd.read_csv(D + '/baselines_el.csv')
-tr = b[b['prot'].astype(str).apply(lambda s: sum(ord(c) for c in s) % 2) == 0]
-pairs = set(zip(tr.mhc, tr.pep)); peps = set(tr.pep); prots = set(tr.prot.astype(str))
-print(f'training pool: {len(tr)} rows, {int((tr.label == 1).sum())} ligands')
-s = pd.read_csv(D + '/stability_test.csv'); s = s[(s.pep.str.len() >= 8) & (s.pep.str.len() <= 11)]
-f = pd.read_csv(D + '/baselines_flu_a11_a.csv')
-for name, d, pos in (('stability (8-11-mers)', s, (s.label > 0.5)), ('influenza A scan a', f, (f.label == 1))):
-    inpair = [p in pairs for p in zip(d.mhc, d.pep)]
-    pl = int((pd.Series(inpair, index=d.index) & pos).sum())
-    print(f'{name}: {len(d)} rows, {int(pos.sum())} positives | pairs in training: {sum(inpair)} (positives among them: {pl}) '
-          f'| peptides in training (any allele): {int(d.pep.isin(peps).sum())} | rows with a source protein in training: {int(d.prot.astype(str).isin(prots).sum())}')
+import argparse
+
+import pandas as pd
+
+LENGTH_RANGE = (8, 11)      # stability peptides kept, as in code/verify_stability.py
+STABLE_ABOVE = 0.5          # a stability complex is stable when its label exceeds this
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Overlap of the external sets with the training pool.")
+    parser.add_argument("--data-dir", required=True)
+    return parser.parse_args()
+
+
+def training_pool(data_dir):
+    base = pd.read_csv(data_dir + "/baselines_el.csv")
+    parity = base["prot"].astype(str).apply(lambda s: sum(ord(c) for c in s) % 2)
+    return base[parity == 0]
+
+
+def report(name, cohort, positive, pairs, peptides, proteins):
+    in_pool = [pair in pairs for pair in zip(cohort.mhc, cohort.pep)]
+    positives_in_pool = int((pd.Series(in_pool, index=cohort.index) & positive).sum())
+    print(f"{name}: {len(cohort)} rows, {int(positive.sum())} positives | "
+          f"pairs in training: {sum(in_pool)} (positives among them: {positives_in_pool}) "
+          f"| peptides in training (any allele): {int(cohort.pep.isin(peptides).sum())} "
+          f"| rows with a source protein in training: {int(cohort.prot.astype(str).isin(proteins).sum())}")
+
+
+def main():
+    data_dir = parse_args().data_dir
+    train = training_pool(data_dir)
+    pairs = set(zip(train.mhc, train.pep))
+    peptides = set(train.pep)
+    proteins = set(train.prot.astype(str))
+    print(f"training pool: {len(train)} rows, {int((train.label == 1).sum())} ligands")
+
+    stability = pd.read_csv(data_dir + "/stability_test.csv")
+    stability = stability[(stability.pep.str.len() >= LENGTH_RANGE[0]) & (stability.pep.str.len() <= LENGTH_RANGE[1])]
+    influenza = pd.read_csv(data_dir + "/baselines_flu_a11_a.csv")
+    report("stability (8-11-mers)", stability, stability.label > STABLE_ABOVE, pairs, peptides, proteins)
+    report("influenza A scan a", influenza, influenza.label == 1, pairs, peptides, proteins)
+
+
+if __name__ == "__main__":
+    main()
