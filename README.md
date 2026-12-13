@@ -25,7 +25,7 @@ Python 3 with PyTorch, NumPy, pandas and scikit-learn (`requirements.txt`, unpin
 
 ## Data
 
-The benchmark is the public MUNIS 24-allele MS-EL set (Mendeley Data, doi: 10.17632/5w2zg5jn27.1). It is not included here. The script expects a directory with `baselines_el.csv` (peptide, allele, label, source protein, flanks, `no_overlap` and the reference-tool scores) and optionally `common_hla_sequence.csv`; check the file names against the Mendeley record before use. The dataset is published under CC BY 4.0 (checked on the Mendeley record); credit the original authors if you redistribute any part of it.
+The benchmark is the public MUNIS 24-allele MS-EL set (Mendeley Data, doi: 10.17632/5w2zg5jn27.1). It is not included here. The script expects a directory with `baselines_el.csv` (peptide, allele, label, source protein, flanks, `no_overlap` and the reference-tool scores) and `common_hla_sequence.csv` (optional for `reproduce_hlagroove_mcnn_v5_2.py`, required by the other scripts); check the file names against the Mendeley record before use. The dataset is published under CC BY 4.0 (checked on the Mendeley record); credit the original authors if you redistribute any part of it.
 
 ## Usage
 
@@ -36,7 +36,7 @@ python code/reproduce_hlagroove_mcnn_v5_2.py --data-dir /path/to/data --mode tra
 
 `eval` loads the checkpoints, sets the threshold on out-of-fold training scores and prints sensitivity, specificity, accuracy, MCC, AUROC and AUPRC for the standard, anchor-matched and rare-anchor tiers, on the six-allele panel and on all 24 alleles. Its output for the shipped checkpoint agrees with the HLAGroove-MCNN+Gate rows of `results/Table2_Three_Tiers_Panel.csv` and `results/TableS8_All24_Tiers.csv` (see `results/reproduction_check_eval_output.txt`; a CPU run takes about five minutes).
 
-`train` trains five protein-disjoint folds with seed 42 and unweighted binary cross-entropy and saves to `--output` (default `weights_retrained_5fold.pt`; the shipped checkpoint is never overwritten). We did not rerun training for this release.
+`train` trains five protein-disjoint folds with seed 42 and unweighted binary cross-entropy and saves to `--output` (default `weights_retrained_5fold.pt`; the shipped checkpoint is never overwritten). `--mode train` needs more than 8 GB of RAM; `code/retrain_low_memory.py` peaks near 4 GB and has the same recipe. A retraining with seed 42 gave all six tier AUROCs within 0.002 of the shipped checkpoint (`results/retrain_seed42_check_output.txt`).
 
 `python code/smoke_test.py` runs without any data and takes about 10 seconds. The scripts that reproduce the other tables, and what was and was not rerun for this release, are listed in [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
 
