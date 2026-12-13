@@ -1,43 +1,79 @@
 #!/usr/bin/env python3
 """Audit and prepare the single-allele influenza A and B scan files as external presentation cohorts.
-
-Input files (columns mhc, pep, left, right, label, ...) are the public MUNIS influenza files; the rule applied is the one
-used for Table 7: peptide length 8-14. For every file the script prints and saves: rows, ligands (label 1), duplicate
-(mhc, pep) rows, (mhc, pep) pairs that carry both labels, and the number of test peptides that also occur as a training-pool
-peptide for the same allele (training pool = even source-protein parity of baselines_el.csv, the split used everywhere else).
-It writes <out>/<name>.csv (mhc, pep, left, right, label) and <out>/cohort_audit.csv. Rows are kept as they are (no
-deduplication): duplicates differ in flanks, and the scoring scripts handle repeated (mhc, pep) rows by exact merging.
-
-Usage: python scripts/prepare_external_cohorts.py --data-dir <MUNIS dir with baselines_el.csv> --out external_cohorts \
-          flu_a02_test.csv flu_a24_a_test.csv flu_a24_b_test.csv flu_a11_b_test.csv
+Input files (columns mhc, pep, left, right, label, ...) are the public MUNIS influenza files; the rule is the one of Table 7: peptide length 8-14.
+Per file it prints and saves: rows, ligands, duplicate (mhc, pep) rows, pairs carrying both labels, and the peptides that also occur in the training
+pool for the same allele (pool = even source-protein parity of baselines_el.csv). Writes OUT/<name>.csv (mhc, pep, left, right, label) and OUT/cohort_audit.csv.
+Rows are kept as they are (no deduplication): duplicates differ in flanks, and the scoring scripts handle repeated (mhc, pep) rows by exact merging.
+Usage: python scripts/prepare_external_cohorts.py --data-dir <MUNIS dir with baselines_el.csv> --out external_cohorts flu_a02_test.csv flu_a24_a_test.csv ...
 """
-import argparse, os, re
+import argparse
+import os
+import re
+
 import pandas as pd
 
-ap = argparse.ArgumentParser()
-ap.add_argument('--data-dir', required=True); ap.add_argument('--out', required=True)
-ap.add_argument('--min-len', type=int, default=8); ap.add_argument('--max-len', type=int, default=14)
-ap.add_argument('files', nargs='+')
-a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-std = lambda s: re.sub(r'^HLA-?([ABC])\*?(\d+):(\d+)$', r'HLA-\1\2:\3', str(s).strip())
-b = pd.read_csv(os.path.join(a.data_dir, 'baselines_el.csv'))
-b['mhc_std'] = b['mhc'].map(std); b['pep'] = b['pep'].astype(str).str.strip().str.upper()
-par = b['prot'].apply(lambda s: sum(ord(c) for c in str(s)) % 2)
-train = b[par == 0]
-rows = []
-for p in a.files:
-    name = os.path.splitext(os.path.basename(p))[0]
-    d = pd.read_csv(p); d['pep'] = d['pep'].astype(str).str.strip().str.upper(); d['mhc_std'] = d['mhc'].map(std)
-    n0 = len(d); d = d[d.pep.str.len().between(a.min_len, a.max_len)].reset_index(drop=True)
-    for c in ('left', 'right'):
-        if c not in d: d[c] = ''
-    lab = d.groupby(['mhc_std', 'pep'])['label'].nunique()
-    tp = train.groupby('mhc_std')['pep'].apply(set).to_dict()
-    ov = int(sum(r.pep in tp.get(r.mhc_std, ()) for r in d.drop_duplicates(['mhc_std', 'pep']).itertuples()))
-    rows.append(dict(file=name, alleles=';'.join(sorted(d.mhc_std.unique())), rows_in_file=n0, rows_kept=len(d), ligands=int(d.label.sum()),
-                     duplicate_mhc_pep_rows=int(d.duplicated(['mhc_std', 'pep']).sum()), pairs_with_both_labels=int((lab > 1).sum()),
-                     unique_pairs=int(len(lab)), unique_pairs_also_in_training_pool=ov,
-                     allele_in_training_pool=bool(all(m in tp for m in d.mhc_std.unique()))))
-    d[['mhc', 'pep', 'left', 'right', 'label']].to_csv(os.path.join(a.out, name + '.csv'), index=False)
-r = pd.DataFrame(rows); r.to_csv(os.path.join(a.out, 'cohort_audit.csv'), index=False)
-print(r.T.to_string())
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Audit and prepare external influenza cohorts.")
+    parser.add_argument("--data-dir", required=True, help="MUNIS directory with baselines_el.csv.")
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--min-len", type=int, default=8)
+    parser.add_argument("--max-len", type=int, default=14)
+    parser.add_argument("files", nargs="+")
+    return parser.parse_args()
+
+
+def standard_allele(name):
+    """HLA-A*02:01 and HLA-A02:01 both become HLA-A02:01."""
+    return re.sub(r"^HLA-?([ABC])\*?(\d+):(\d+)$", r"HLA-\1\2:\3", str(name).strip())
+
+
+def training_peptides(data_dir):
+    """Allele -> set of peptides of the training pool (even source-protein parity)."""
+    base = pd.read_csv(os.path.join(data_dir, "baselines_el.csv"))
+    base["mhc_std"] = base["mhc"].map(standard_allele)
+    base["pep"] = base["pep"].astype(str).str.strip().str.upper()
+    parity = base["prot"].apply(lambda s: sum(ord(c) for c in str(s)) % 2)
+    return base[parity == 0].groupby("mhc_std")["pep"].apply(set).to_dict()
+
+
+def prepare_file(path, args, pool):
+    """Write the cleaned cohort and return its audit row."""
+    name = os.path.splitext(os.path.basename(path))[0]
+    cohort = pd.read_csv(path)
+    cohort["pep"] = cohort["pep"].astype(str).str.strip().str.upper()
+    cohort["mhc_std"] = cohort["mhc"].map(standard_allele)
+    rows_in_file = len(cohort)
+    cohort = cohort[cohort.pep.str.len().between(args.min_len, args.max_len)].reset_index(drop=True)
+    for col in ("left", "right"):
+        if col not in cohort:
+            cohort[col] = ""
+    labels_per_pair = cohort.groupby(["mhc_std", "pep"])["label"].nunique()
+    unique_pairs = cohort.drop_duplicates(["mhc_std", "pep"])
+    in_pool = int(sum(row.pep in pool.get(row.mhc_std, ()) for row in unique_pairs.itertuples()))
+    cohort[["mhc", "pep", "left", "right", "label"]].to_csv(os.path.join(args.out, name + ".csv"), index=False)
+    return dict(
+        file=name,
+        alleles=";".join(sorted(cohort.mhc_std.unique())),
+        rows_in_file=rows_in_file,
+        rows_kept=len(cohort),
+        ligands=int(cohort.label.sum()),
+        duplicate_mhc_pep_rows=int(cohort.duplicated(["mhc_std", "pep"]).sum()),
+        pairs_with_both_labels=int((labels_per_pair > 1).sum()),
+        unique_pairs=int(len(labels_per_pair)),
+        unique_pairs_also_in_training_pool=in_pool,
+        allele_in_training_pool=bool(all(m in pool for m in cohort.mhc_std.unique())),
+    )
+
+
+def main():
+    args = parse_args()
+    os.makedirs(args.out, exist_ok=True)
+    pool = training_peptides(args.data_dir)
+    audit = pd.DataFrame([prepare_file(path, args, pool) for path in args.files])
+    audit.to_csv(os.path.join(args.out, "cohort_audit.csv"), index=False)
+    print(audit.T.to_string())
+
+
+if __name__ == "__main__":
+    main()
