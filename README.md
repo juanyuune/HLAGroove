@@ -1,6 +1,6 @@
 # HLAGroove-MCNN
 
-Code, checkpoints and result tables for **HLAGroove-MCNN: a groove-sequence convolutional network for HLA class I antigen presentation, evaluated with anchor-matched decoys**.
+Code, checkpoints and result tables for **Anchor-matched decoys reveal a two-position shortcut in HLA class I presentation benchmarks**. The model is called HLAGroove-MCNN.
 
 Authors: Juan Peter Timothy Yuune, Van The Le, Dinh-Quy Nguyen, Duc-Loc Nguyen, Yu-Yen Ou (corresponding author: yien@saturn.yzu.edu.tw), Yuan Ze University, Taiwan.
 
@@ -21,7 +21,7 @@ A file-by-file list is in [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
 
 ## Requirements
 
-Python 3 with PyTorch, NumPy, pandas and scikit-learn (`requirements.txt`, unpinned). Versions of the original training runs were not recorded. The evaluation was checked with Python 3.13.18, PyTorch 2.15.0 (CPU), NumPy 2.5.3, pandas 3.0.5 and scikit-learn 1.9.1.
+Python 3 with PyTorch, NumPy, pandas and scikit-learn (`requirements.txt`, unpinned; the versions below are listed in `requirements-tested.txt`). Versions of the original training runs were not recorded. The evaluation was checked with Python 3.13.18, PyTorch 2.15.0 (CPU), NumPy 2.5.3, pandas 3.0.5 and scikit-learn 1.9.1.
 
 ## Data
 

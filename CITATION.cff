@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or its trained weights, please cite the HLAGroove-MCNN manuscript."
-title: "HLAGroove-MCNN: a groove-sequence convolutional network for HLA class I antigen presentation, evaluated with anchor-matched decoys"
+title: "HLAGroove-MCNN: code, checkpoints and result tables for 'Anchor-matched decoys reveal a two-position shortcut in HLA class I presentation benchmarks'"
 type: software
 authors:
   - family-names: Yuune

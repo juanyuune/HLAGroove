@@ -34,6 +34,26 @@ Details for readers who want to rerun individual tables. The main instructions a
 `python code/verify_stability.py --data-dir ...` reproduces the stability-assay HLAGroove row of Table 7 (8-11-mers, label > 0.5: 370 complexes, 188 positives). A retraining with seed 42 (`code/retrain_low_memory.py`; the original `--mode train` needs more than 8 GB of RAM) gave all six tier AUROCs within 0.002 of the shipped checkpoint (`results/retrain_seed42_check_output.txt`).
 
 
+## Which script produces which table
+
+| Table | Script in this repository | Status |
+|---|---|---|
+| 1 | tier sizes are printed by `code/reproduce_hlagroove_mcnn_v5_2.py --mode eval`; external-scan counts by `scripts/prepare_external_cohorts.py` | partly; the other counts have no script here |
+| 2, S8 | `code/reproduce_hlagroove_mcnn_v5_2.py --mode eval` (HLAGroove row); `scripts/make_reference_rerun_table.py` (reference tools) | rerun |
+| 3 | none | original analysis |
+| 4 | `code/retrain_low_memory.py` (switches for each variant); `scripts/run_ablations.sh`, `scripts/run_input_loss_variants.sh` | table values from the original analysis; five-seed rerun in S10 and S12 |
+| 5, 6 | `scripts/run_kernel_scan.sh`, `scripts/summarize_scan.py` | table values from the original analysis; rerun in S11 |
+| 7 | `code/verify_stability.py`; `scripts/prepare_external_cohorts.py`, `code/score_external_hlagroove.py`, `scripts/score_external_reference_tools.py`, `scripts/summarize_external_cohorts.py` | rerun |
+| 8 | `code/verify_influenza.py` | rerun |
+| S1 | `code/homology_audit.py` | rerun |
+| S2, S3, S5, S6, S9, S13 | none | original analysis; the paired bootstrap was done outside this repository (see below) |
+| S4 | `code/hybrid_check.py` (Hybrid row) | Hybrid row rerun; other rows from the original analysis |
+| S7 | none (text checklist) | |
+| S10 | `scripts/run_input_loss_variants.sh`, `scripts/summarize_runs.py` | rerun |
+| S11 | `scripts/run_kernel_scan.sh`, `scripts/summarize_scan.py` | rerun |
+| S12 | `scripts/run_ablations.sh`, `scripts/summarize_runs.py` | rerun |
+| S14 | `scripts/run_mixmhcpred3.py`, `scripts/run_netmhcpan42.py`, `scripts/evaluate_reference_scores.py`, `scripts/make_reference_rerun_table.py` | rerun |
+
 ## Reproducibility status
 
 Rerun for this release with the scripts in this repository:
