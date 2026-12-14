@@ -1,0 +1,5 @@
+# Versions with which the evaluation was checked (Python 3.13.18, CPU); see README.md
+torch==2.15.0
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
