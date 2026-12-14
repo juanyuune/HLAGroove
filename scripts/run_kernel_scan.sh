@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Kernel-width scan of Tables 5 and 6 (22 network configurations without the contact module and the gate), one training each (seed 42).
+# Kernel-width scan of Tables 5 and 6 (22 network configurations without the contact module and the gate),
+# one training each (seed 42).
 # Usage: bash scripts/run_kernel_scan.sh /path/to/data_dir   (data_dir holds baselines_el.csv and common_hla_sequence.csv)
 # Uses a GPU if torch sees one. Logs go to scan/<name>_seed42.log; finished logs are skipped. Existing logs of the
 # ablation script (runs/k135_se_seed42.log, runs/k2-32_se_seed42.log) are copied instead of retrained.

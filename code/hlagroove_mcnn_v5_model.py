@@ -19,7 +19,8 @@ GROOVE_34_POS = [
     95, 97, 99, 114, 116, 118, 143, 147, 150, 152, 156, 158, 159, 163, 167, 171
 ]
 
-# Pocket residue indices inside GROOVE_34_POS (0..33), taken from the original implementation; their derivation (e.g. a structural distance cutoff) is not documented here and was not re-checked
+# Pocket residue indices inside GROOVE_34_POS (0..33), taken from the original implementation.
+# How they were derived (e.g. a structural distance cutoff) is not documented here and was not re-checked.
 POCKET_A_IDX  = [0, 4, 5, 6, 7, 30, 31, 32, 33]          # P1 (slot 0)
 POCKET_B_IDX  = [0, 1, 2, 3, 6, 7, 8, 10, 20]            # P2 primary anchor (slot 1)
 POCKET_D_IDX  = [20, 21, 28, 30]                         # P3 secondary anchor (slot 2)

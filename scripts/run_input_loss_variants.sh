@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Input variants of Table 4 (peptide only, full 365-residue chain) and loss variants of Table S4 (allele-balanced, hard-negative weighted), five seeds each (20 trainings).
-# The input variants use the network without SE, contact module and gate (734,355 parameters); the loss variants use the full model (846,845 parameters).
+# Input variants of Table 4 (peptide only, full 365-residue chain) and loss variants of Table S4
+# (allele-balanced, hard-negative weighted), five seeds each (20 trainings).
+# The input variants use the network without SE, contact module and gate (734,355 parameters);
+# the loss variants use the full model (846,845 parameters).
 # The uniform-loss reference is runs/full_seed*.log of scripts/run_ablations.sh.
 # Usage: bash scripts/run_input_loss_variants.sh /path/to/data_dir [seeds]      e.g.  ... data_ablation "42 100 200 300 400"
 set -e
