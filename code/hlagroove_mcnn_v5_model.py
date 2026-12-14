@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """HLAGroove-MCNN v5.2 model: peptide-groove input, multi-window convolutions, contact module, flank gate.
 
-Authors: Yu-Yen Ou*, Juan Peter Timothy Yuune, Van The Le, Dinh-Quy Nguyen, Duc-Loc Nguyen (Yuan Ze University, Taiwan)
+Authors: Juan Peter Timothy Yuune, Van The Le, Dinh-Quy Nguyen, Duc-Loc Nguyen, Yu-Yen Ou* (Yuan Ze University, Taiwan)
 *Corresponding author: yien@saturn.yzu.edu.tw
 """
 
